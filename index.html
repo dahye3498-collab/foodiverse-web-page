@@ -606,6 +606,21 @@
     .form-group select:focus { border-color: var(--green); }
     .form-group textarea { resize: vertical; min-height: 120px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-consent {
+      margin: 0.4rem 0 1.2rem;
+      font-size: 0.8rem; line-height: 1.6; color: #6b5a50;
+    }
+    .form-consent label {
+      display: flex; align-items: center; gap: 0.6rem;
+      min-height: 44px; cursor: pointer;
+      font-size: 0.86rem; font-weight: 500; color: var(--brown);
+    }
+    .form-consent input { width: 18px; height: 18px; flex: none; accent-color: var(--green-dark); }
+    .form-consent ul { list-style: none; margin-bottom: 0.4rem; }
+    .form-consent button {
+      background: none; border: none; padding: 0.4rem 0; cursor: pointer;
+      font: inherit; color: var(--brown); text-decoration: underline; text-underline-offset: 3px;
+    }
     .form-submit {
       width: 100%;
       font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
@@ -687,13 +702,13 @@
     .map-route {
       fill: none;
       stroke: var(--green);
-      stroke-width: 2;
+      stroke-width: 1.4;
       stroke-dasharray: 100;
       stroke-dashoffset: 100;
       opacity: 0;
     }
     .map-route.draw {
-      opacity: 0.8;
+      opacity: 0.65;
       animation: drawRoute 1.8s ease forwards;
     }
     @keyframes drawRoute { to { stroke-dashoffset: 0; } }
@@ -701,20 +716,20 @@
     .map-node-src {
       fill: #3d6a1f;
       stroke: var(--green);
-      stroke-width: 2;
+      stroke-width: 1.6;
     }
     .map-node-hub { fill: var(--green); }
     .map-label {
       font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
-      font-size: 25px; font-weight: 700;
+      font-size: 18px; font-weight: 600; letter-spacing: 0.02em;
       fill: var(--white);
       stroke: #180B06; stroke-width: 6px; paint-order: stroke;
     }
-    .map-label-hub { fill: #8fd35c; font-size: 28px; text-anchor: end; }
+    .map-label-hub { fill: #8fd35c; text-anchor: end; }
     .map-sublabel {
       font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
-      font-size: 19px; font-weight: 500;
-      fill: rgba(255,255,255,0.78);
+      font-size: 15px; font-weight: 400;
+      fill: rgba(255,255,255,0.72);
       stroke: #180B06; stroke-width: 5px; paint-order: stroke;
     }
     .map-origins { display: none; list-style: none; }
@@ -930,16 +945,20 @@
       .btn-primary, .btn-outline { padding: 0.9rem 1.6rem; font-size: 0.72rem; }
       .section-title { font-size: clamp(1.5rem, 5.5vw, 2rem); }
       .kpi-number { font-size: 2rem; }
-      .map-label, .map-label-hub { font-size: 52px; stroke-width: 12px; }
+      .map-label { font-size: 42px; stroke-width: 10px; }
+      .map-route { stroke-width: 3; }
+      .map-dot { r: 7px; }
+      .map-node-src { r: 11px; }
+      .map-node-hub { r: 14px; }
       .map-sublabel { display: none; }
       .map-origins { display: block; margin-top: 1.4rem; }
       .map-origins li {
         display: flex; justify-content: space-between; gap: 1rem;
-        padding: 0.7rem 0; font-size: 0.88rem;
+        padding: 0.6rem 0; font-size: 0.8rem;
         color: rgba(255,255,255,0.78);
         border-bottom: 1px solid rgba(255,255,255,0.1);
       }
-      .map-origins strong { color: var(--white); }
+      .map-origins strong { color: var(--white); font-weight: 600; }
       .brand-name { font-size: 1.1rem; }
       .brand-desc { font-size: 0.78rem; }
       .brand-card { padding: 1.1rem 1.2rem; }
@@ -1196,7 +1215,7 @@
       </defs>
 
       <!-- Land (Natural Earth, public domain) -->
-      <image href="world-map.svg" width="1600" height="716"/>
+      <image href="world-map.svg" opacity="0.6" width="1600" height="716"/>
 
       <ellipse cx="700" cy="258" rx="340" ry="280" fill="url(#hubGlow)"/>
 
@@ -1209,12 +1228,12 @@
       <path id="r-nz" class="map-route" pathLength="100" d="M923,667 C930,520 840,350 700,258"/>
 
       <!-- Animated dots -->
-      <circle class="map-dot" id="d-esp" r="5" cx="-30" cy="-30"/>
-      <circle class="map-dot" id="d-can" r="5" cx="-30" cy="-30"/>
-      <circle class="map-dot" id="d-usa" r="5" cx="-30" cy="-30"/>
-      <circle class="map-dot" id="d-tha" r="5" cx="-30" cy="-30"/>
-      <circle class="map-dot" id="d-aus" r="5" cx="-30" cy="-30"/>
-      <circle class="map-dot" id="d-nz" r="5" cx="-30" cy="-30"/>
+      <circle class="map-dot" id="d-esp" r="3.5" cx="-30" cy="-30"/>
+      <circle class="map-dot" id="d-can" r="3.5" cx="-30" cy="-30"/>
+      <circle class="map-dot" id="d-usa" r="3.5" cx="-30" cy="-30"/>
+      <circle class="map-dot" id="d-tha" r="3.5" cx="-30" cy="-30"/>
+      <circle class="map-dot" id="d-aus" r="3.5" cx="-30" cy="-30"/>
+      <circle class="map-dot" id="d-nz" r="3.5" cx="-30" cy="-30"/>
 
       <!-- Korea hub -->
       <circle cx="700" cy="258" fill="none" stroke="#6DB33A" stroke-width="1.8" r="10" opacity="0.9">
@@ -1225,56 +1244,56 @@
         <animate attributeName="r" from="10" to="38" dur="2.8s" begin="1.4s" repeatCount="indefinite"/>
         <animate attributeName="opacity" from="0.45" to="0" dur="2.8s" begin="1.4s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="700" cy="258" r="26" fill="none" stroke="rgba(109,179,58,0.35)" stroke-width="1.2"/>
-      <circle cx="700" cy="258" r="13" class="map-node-hub"/>
-      <text class="map-label map-label-hub" x="664" y="268" data-kr="한국" data-en="Korea">한국</text>
+      <circle cx="700" cy="258" r="16" fill="none" stroke="rgba(109,179,58,0.35)" stroke-width="1.2"/>
+      <circle cx="700" cy="258" r="8" class="map-node-hub"/>
+      <text class="map-label map-label-hub" x="674" y="264">Korea</text>
 
       <g style="text-anchor:middle">
-        <circle cx="94" cy="202" r="26" fill="url(#nodeGlow)" stroke="rgba(109,179,58,0.35)" stroke-width="1"/>
-        <circle cx="94" cy="202" r="11" class="map-node-src"/>
-        <text class="map-label" x="94" y="142" data-kr="유럽" data-en="Europe">유럽</text>
-        <text class="map-sublabel" x="94" y="166" data-kr="돼지고기 · 소고기" data-en="Pork &amp; Beef">돼지고기 · 소고기</text>
+        <circle cx="94" cy="202" r="16" fill="url(#nodeGlow)" stroke="rgba(109,179,58,0.35)" stroke-width="1"/>
+        <circle cx="94" cy="202" r="6" class="map-node-src"/>
+        <text class="map-label" x="94" y="156">Europe</text>
+        <text class="map-sublabel" x="94" y="177">Pork · Beef</text>
       </g>
       <g style="text-anchor:middle">
-        <circle cx="1314" cy="137" r="26" fill="url(#nodeGlow)" stroke="rgba(109,179,58,0.35)" stroke-width="1"/>
-        <circle cx="1314" cy="137" r="11" class="map-node-src"/>
-        <text class="map-label" x="1314" y="77" data-kr="캐나다" data-en="Canada">캐나다</text>
-        <text class="map-sublabel" x="1314" y="101" data-kr="돼지고기" data-en="Pork">돼지고기</text>
+        <circle cx="1314" cy="137" r="16" fill="url(#nodeGlow)" stroke="rgba(109,179,58,0.35)" stroke-width="1"/>
+        <circle cx="1314" cy="137" r="6" class="map-node-src"/>
+        <text class="map-label" x="1314" y="91">Canada</text>
+        <text class="map-sublabel" x="1314" y="112">Pork</text>
       </g>
       <g style="text-anchor:middle">
-        <circle cx="1363" cy="244" r="26" fill="url(#nodeGlow)" stroke="rgba(109,179,58,0.35)" stroke-width="1"/>
-        <circle cx="1363" cy="244" r="11" class="map-node-src"/>
-        <text class="map-label" x="1363" y="290" data-kr="미국" data-en="USA">미국</text>
-        <text class="map-sublabel" x="1363" y="314" data-kr="소고기 (초이스·프라임)" data-en="Beef · Choice / Prime">소고기 (초이스·프라임)</text>
+        <circle cx="1363" cy="244" r="16" fill="url(#nodeGlow)" stroke="rgba(109,179,58,0.35)" stroke-width="1"/>
+        <circle cx="1363" cy="244" r="6" class="map-node-src"/>
+        <text class="map-label" x="1363" y="282">USA</text>
+        <text class="map-sublabel" x="1363" y="303">Beef (Choice · Prime)</text>
       </g>
       <g style="text-anchor:end">
-        <circle cx="568" cy="374" r="26" fill="url(#nodeGlow)" stroke="rgba(109,179,58,0.35)" stroke-width="1"/>
-        <circle cx="568" cy="374" r="11" class="map-node-src"/>
-        <text class="map-label" x="533" y="370" data-kr="태국" data-en="Thailand">태국</text>
-        <text class="map-sublabel" x="533" y="394" data-kr="닭고기" data-en="Chicken">닭고기</text>
+        <circle cx="568" cy="374" r="16" fill="url(#nodeGlow)" stroke="rgba(109,179,58,0.35)" stroke-width="1"/>
+        <circle cx="568" cy="374" r="6" class="map-node-src"/>
+        <text class="map-label" x="544" y="371">Thailand</text>
+        <text class="map-sublabel" x="544" y="392">Chicken</text>
       </g>
       <g style="text-anchor:end">
-        <circle cx="785" cy="578" r="26" fill="url(#nodeGlow)" stroke="rgba(109,179,58,0.35)" stroke-width="1"/>
-        <circle cx="785" cy="578" r="11" class="map-node-src"/>
-        <text class="map-label" x="750" y="574" data-kr="호주" data-en="Australia">호주</text>
-        <text class="map-sublabel" x="750" y="598" data-kr="와규 · 목초 소고기" data-en="Wagyu · Grass-fed Beef">와규 · 목초 소고기</text>
+        <circle cx="785" cy="578" r="16" fill="url(#nodeGlow)" stroke="rgba(109,179,58,0.35)" stroke-width="1"/>
+        <circle cx="785" cy="578" r="6" class="map-node-src"/>
+        <text class="map-label" x="761" y="575">Australia</text>
+        <text class="map-sublabel" x="761" y="596">Wagyu · Grass-fed Beef</text>
       </g>
       <g style="text-anchor:start">
-        <circle cx="923" cy="667" r="26" fill="url(#nodeGlow)" stroke="rgba(109,179,58,0.35)" stroke-width="1"/>
-        <circle cx="923" cy="667" r="11" class="map-node-src"/>
-        <text class="map-label" x="958" y="663" data-kr="뉴질랜드" data-en="N. Zealand">뉴질랜드</text>
-        <text class="map-sublabel" x="958" y="687" data-kr="소고기 · 양고기" data-en="Beef · Lamb">소고기 · 양고기</text>
+        <circle cx="923" cy="667" r="16" fill="url(#nodeGlow)" stroke="rgba(109,179,58,0.35)" stroke-width="1"/>
+        <circle cx="923" cy="667" r="6" class="map-node-src"/>
+        <text class="map-label" x="947" y="664">New Zealand</text>
+        <text class="map-sublabel" x="947" y="685">Beef · Lamb</text>
       </g>
     </svg>
   </div>
   <!-- Phones: the map is too small for product names -->
   <ul class="map-origins">
-    <li><strong data-kr="유럽" data-en="Europe">유럽</strong><span data-kr="돼지고기 · 소고기" data-en="Pork &amp; Beef">돼지고기 · 소고기</span></li>
-    <li><strong data-kr="캐나다" data-en="Canada">캐나다</strong><span data-kr="돼지고기" data-en="Pork">돼지고기</span></li>
-    <li><strong data-kr="미국" data-en="USA">미국</strong><span data-kr="소고기 (초이스·프라임)" data-en="Beef · Choice / Prime">소고기 (초이스·프라임)</span></li>
-    <li><strong data-kr="태국" data-en="Thailand">태국</strong><span data-kr="닭고기" data-en="Chicken">닭고기</span></li>
-    <li><strong data-kr="호주" data-en="Australia">호주</strong><span data-kr="와규 · 목초 소고기" data-en="Wagyu · Grass-fed Beef">와규 · 목초 소고기</span></li>
-    <li><strong data-kr="뉴질랜드" data-en="N. Zealand">뉴질랜드</strong><span data-kr="소고기 · 양고기" data-en="Beef · Lamb">소고기 · 양고기</span></li>
+    <li><strong>Europe</strong><span>Pork · Beef</span></li>
+    <li><strong>Canada</strong><span>Pork</span></li>
+    <li><strong>USA</strong><span>Beef (Choice · Prime)</span></li>
+    <li><strong>Thailand</strong><span>Chicken</span></li>
+    <li><strong>Australia</strong><span>Wagyu · Grass-fed Beef</span></li>
+    <li><strong>New Zealand</strong><span>Beef · Lamb</span></li>
   </ul>
 </section>
 
@@ -1644,6 +1663,19 @@
         </div>
         <div class="form-group">
           <textarea name="message" placeholder="문의 내용을 입력해 주세요." data-kr-ph="문의 내용을 입력해 주세요." data-en-ph="Please enter your inquiry."></textarea>
+        </div>
+        <div class="form-consent">
+          <label>
+            <input type="checkbox" name="privacy_consent" value="동의" required>
+            <span data-kr="개인정보 수집·이용에 동의합니다. (필수)" data-en="I agree to the collection and use of my personal information. (Required)">개인정보 수집·이용에 동의합니다. (필수)</span>
+          </label>
+          <ul>
+            <li data-kr="목적: 문의 처리 및 상담" data-en="Purpose: handling and answering your inquiry">목적: 문의 처리 및 상담</li>
+            <li data-kr="항목: 성함, 이메일 (선택: 회사명, 연락처, 문의 유형, 문의 내용)" data-en="Data: name, email (optional: company, phone, inquiry type, message)">항목: 성함, 이메일 (선택: 회사명, 연락처, 문의 유형, 문의 내용)</li>
+            <li data-kr="보유 기간: 문의 처리 완료 후 3년" data-en="Retention: 3 years after the inquiry is closed">보유 기간: 문의 처리 완료 후 3년</li>
+            <li data-kr="동의를 거부할 수 있으며, 거부하면 이 양식으로 문의를 접수할 수 없습니다." data-en="You may decline, but we cannot accept an inquiry through this form without consent.">동의를 거부할 수 있으며, 거부하면 이 양식으로 문의를 접수할 수 없습니다.</li>
+          </ul>
+          <button type="button" onclick="openModal('privacy')" data-kr="개인정보처리방침 보기" data-en="View Privacy Policy">개인정보처리방침 보기</button>
         </div>
         <button type="submit" class="form-submit" data-kr="문의하기 →" data-en="Send Inquiry →">문의하기 →</button>
       </form>
