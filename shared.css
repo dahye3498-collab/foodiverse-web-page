@@ -20,6 +20,7 @@ body {
   background: var(--cream);
   color: var(--brown);
   overflow-x: hidden;
+  word-break: keep-all;
   overflow-wrap: break-word;
   word-wrap: break-word;
 }
@@ -27,7 +28,7 @@ body {
 /* ── KR / EN TOGGLE ── */
 .nav-lang {
   display: inline-flex; align-items: center;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
   font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
   background: var(--brown);
   border-radius: 4px;
@@ -70,7 +71,7 @@ body {
 }
 .insight-meta {
   display: flex; align-items: center; gap: 0.8rem;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
   font-size: 0.64rem; font-weight: 700;
   letter-spacing: 0.14em; text-transform: uppercase;
 }
@@ -84,7 +85,7 @@ body {
   border-radius: 2px;
 }
 .insight-title {
-  font-family: 'Pretendard', 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
   font-size: 1.3rem; font-weight: 800;
   color: var(--brown);
   line-height: 1.4;
@@ -104,7 +105,7 @@ body {
   margin-top: auto; align-self: flex-start;
   background: none; border: none; padding: 0; cursor: pointer;
   display: inline-flex; align-items: center; gap: 0.45rem;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
   font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--brown);
   transition: color 0.2s, gap 0.2s;
@@ -140,7 +141,7 @@ body {
   border-bottom: 1px solid var(--border);
 }
 .modal-title {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
   font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--brown);
 }
@@ -156,7 +157,7 @@ body {
   font-size: 0.88rem; line-height: 1.8; color: var(--brown-mid);
 }
 .modal-body h3 {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
   font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--brown);
   margin: 1.6rem 0 0.6rem;
@@ -165,7 +166,7 @@ body {
 .modal-body p { margin-bottom: 0.8rem; }
 .modal-body:focus { outline: none; }
 .report-title {
-  font-family: 'Pretendard', 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
   font-size: 1.35rem; font-weight: 800; line-height: 1.4;
   color: var(--brown); word-break: keep-all;
   margin: 0.8rem 0 1.2rem;
