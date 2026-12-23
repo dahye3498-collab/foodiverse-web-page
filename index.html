@@ -500,8 +500,7 @@
     .insights-link {
       display: inline-flex; align-items: center; gap: 0.5rem;
       font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
-      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; text-decoration: none;
+      font-size: 0.95rem; font-weight: 700; text-decoration: none;
       color: var(--brown);
       border-bottom: 1px solid var(--brown);
       padding-bottom: 0.25rem;
@@ -509,10 +508,6 @@
     }
     .insights-link:hover { color: var(--green); border-color: var(--green); }
     .insights-link .icon { width: 16px; height: 16px; stroke-width: 2; }
-    .insights-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
     /* ── CONTACT ── */
     #contact { background: var(--cream-dark); }
     .contact-inner {
@@ -812,8 +807,6 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 1100px) {
       .services-grid { grid-template-columns: repeat(2, 1fr); }
-      .insights-grid { grid-template-columns: repeat(2, 1fr); }
-      .insights-grid .insight-card:last-child { grid-column: 1 / -1; }
       .insights-header { grid-template-columns: 1fr; }
     }
     @media (max-width: 900px) {
@@ -840,14 +833,12 @@
     }
     @media (max-width: 700px) {
       .services-grid { grid-template-columns: 1fr; }
-      .insights-grid { grid-template-columns: 1fr; }
-      .insights-grid .insight-card:last-child { grid-column: auto; }
       .brands-more { flex-direction: column; gap: 1rem; }
       .cap-flow { gap: 0.4rem; }
       .flow-step { min-width: 60px; }
     }
     @media (max-width: 600px) {
-      #hero { padding: 120px 5vw 64px; min-height: 0; }
+      #hero { padding: 120px 5vw 190px; min-height: 0; }
       .hero-sub { font-size: 0.88rem; word-break: keep-all; text-wrap: balance; }
       .form-row { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.2rem; }
@@ -965,6 +956,56 @@
       .kakao-float-tooltip { display: none; }
       .kakao-float.tucked { opacity: 0; visibility: hidden; }
     }
+
+    /* Latest news line on the opening screen */
+    .hero-news {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; width: 100%;
+      display: flex; align-items: center; gap: 1.1rem; min-height: 72px; padding: 0.8rem 9rem 0.8rem 5vw;
+      background: rgba(255,255,255,0.07); border: 0; border-top: 1px solid rgba(255,255,255,0.16);
+      color: #fff; font: 500 1.05rem/1.45 'Noto Sans KR',sans-serif; text-align: left; cursor: pointer;
+    }
+    .hero-news[hidden] { display: none; }
+    .hero-news:hover { background: rgba(255,255,255,0.13); }
+    .hero-news b { flex: none; background: var(--green); color: #14250A; font-size: 0.86rem; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 2px; }
+    .hero-news time { flex: none; color: rgba(255,255,255,0.7); font-size: 0.92rem; }
+    .hero-news .t { font-weight: 700; }
+    .hero-news .n { font: 800 1.15rem/1.2 'Montserrat','Noto Sans KR',sans-serif; color: #A6DB7C; white-space: nowrap; }
+    .hero-news .go { margin-left: auto; flex: none; font-size: 0.92rem; font-weight: 700; color: #A6DB7C; }
+    .insights-grid:not(.ready) { visibility: hidden; }
+    .insights-grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 1.5rem; align-items: stretch; }
+    .lead-card { background: var(--brown); color: #fff; padding: 2.6rem; border-radius: 2px; cursor: pointer; display: flex; flex-direction: column; }
+    .lead-card .insight-date { color: rgba(255,255,255,0.7); }
+    .lead-card .insight-category { color: #A6DB7C; border-color: rgba(166,219,124,0.5); background: none; }
+    .lead-card .insight-meta + h3 { margin-top: 1.6rem; }
+    .lead-card .figure { font: 800 clamp(2.5rem,5vw,4.4rem)/1.1 'Montserrat','Noto Sans KR',sans-serif; color: #A6DB7C; margin-top: 2rem; white-space: nowrap; letter-spacing: -0.02em; }
+    .lead-card .figure-label { color: rgba(255,255,255,0.75); font-size: 0.98rem; margin: 0.4rem 0 1.8rem; }
+    .lead-card h3 { font: 700 1.7rem/1.4 'Montserrat','Noto Sans KR',sans-serif; margin-bottom: 0.8rem; }
+    .lead-card p.insight-excerpt { font-size: 1.05rem; color: rgba(255,255,255,0.82); margin-bottom: 1.8rem; }
+    .lead-card .insight-readmore { color: #fff; }
+    .lead-card:hover .insight-readmore { color: #A6DB7C; }
+    .news-list { background: #fff; border: 1px solid var(--border); border-radius: 2px; display: grid; grid-auto-rows: 1fr; }
+    .news-row { display: grid; grid-template-columns: 7.6rem minmax(0,1fr); gap: 0.3rem 1.4rem; align-items: center; padding: 1.1rem 1.6rem; cursor: pointer; }
+    .news-row.no-figure { grid-template-columns: minmax(0,1fr); }
+    .news-row + .news-row { border-top: 1px solid var(--border); }
+    .news-row:hover { background: #F6FAF2; }
+    .news-row .figure { font: 800 1.75rem/1.1 'Montserrat','Noto Sans KR',sans-serif; color: var(--green-text); white-space: nowrap; }
+    .news-row h3 { font: 700 1.12rem/1.45 'Noto Sans KR',sans-serif; margin-top: 0.35rem; }
+    .news-row h3, .lead-card h3 { text-wrap: balance; }
+    .news-row h3 button { all: unset; cursor: pointer; }
+    .news-row h3 button:focus-visible { outline: 2px solid var(--green-text); outline-offset: 3px; }
+    .hero-news:not([hidden]) { display: flex; }
+    .hero-scroll:has(+ .hero-news:not([hidden])) { display: none; }
+    @media (max-width: 900px) { .insights-grid { grid-template-columns: minmax(0,1fr); } }
+    @media (max-width: 600px) {
+      .hero-news:not([hidden]) { display: grid; }
+      .hero-news { grid-template-columns: auto 1fr auto; gap: 0.4rem 0.7rem; padding: 0.9rem 5vw; font-size: 1rem; }
+      .hero-news .t { grid-column: 1 / -1; grid-row: 2; } .hero-news .n { grid-column: 1 / -1; grid-row: 3; }
+
+      .lead-card { padding: 1.6rem 1.4rem; } .lead-card .figure { margin-top: 1.2rem; }
+      .lead-card .figure-label { margin-bottom: 1.1rem; } .lead-card h3 { font-size: 1.3rem; } .lead-card p.insight-excerpt { font-size: 0.98rem; margin-bottom: 1.2rem; }
+      .news-row { grid-template-columns: 5.4rem minmax(0,1fr); gap: 0.2rem 0.9rem; padding: 1rem 1.1rem; }
+      .news-row .figure { font-size: 1.25rem; } .news-row h3 { font-size: 1.02rem; }
+    }
   </style>
 </head>
 <body>
@@ -1002,7 +1043,7 @@
       <li><a href="#services" data-kr="서비스" data-en="Services">서비스</a></li>
       <li><a href="#brands" data-kr="브랜드" data-en="Brands">브랜드</a></li>
       <li><a href="#capabilities" data-kr="역량" data-en="Capabilities">역량</a></li>
-      <li><a href="#insights" data-kr="인사이트" data-en="Insights">인사이트</a></li>
+      <li><a href="#insights" data-kr="시장 뉴스" data-en="Market News">시장 뉴스</a></li>
       <li><a href="#contact" data-kr="문의" data-en="Contact">문의</a></li>
     </ul>
     <div class="nav-lang" role="group" aria-label="Language">
@@ -1022,7 +1063,7 @@
   <a href="#services" data-kr="서비스" data-en="Services">서비스</a>
   <a href="#brands" data-kr="브랜드" data-en="Brands">브랜드</a>
   <a href="#capabilities" data-kr="역량" data-en="Capabilities">역량</a>
-  <a href="#insights" data-kr="인사이트" data-en="Insights">인사이트</a>
+  <a href="#insights" data-kr="시장 뉴스" data-en="Market News">시장 뉴스</a>
   <a href="#contact" data-kr="문의" data-en="Contact">문의</a>
   <a href="#contact" class="mobile-cta" data-kr="파트너십 문의" data-en="Partnership Inquiry">파트너십 문의</a>
 </div>
@@ -1047,6 +1088,7 @@
     </div>
   </div>
   <div class="hero-scroll reveal reveal-delay-4">Scroll</div>
+  <button type="button" class="hero-news" id="heroNews" hidden></button>
 </section>
 
 <!-- STATS STRIP -->
@@ -1394,14 +1436,11 @@
   <div class="insights-header">
     <div class="insights-header-text">
       <div class="section-tag reveal"><span class="num">05</span><span class="divider"></span><span data-kr="Market Insights" data-en="Market Insights">Market Insights</span></div>
-      <h2 class="section-title reveal reveal-delay-1" data-kr="주간 글로벌 축산물 시장 리포트" data-en="Weekly Global Meat Market Reports">주간 글로벌 축산물 시장 리포트</h2>
-      <p class="section-desc reveal reveal-delay-2" data-kr="자체 개발한 AI 기반 분석 시스템으로 가격·수급·이슈를 매주 큐레이션합니다. 파트너사에 실시간으로 배포됩니다." data-en="Prices, supply-demand, and issues curated weekly through our proprietary AI analytics — delivered to partners in real time.">
-        자체 개발한 AI 기반 분석 시스템으로 가격·수급·이슈를 매주 큐레이션합니다.
-        파트너사에 실시간으로 배포됩니다.
-      </p>
+      <h2 class="section-title reveal reveal-delay-1" data-kr="오늘의 축산물 시장 뉴스" data-en="Today in the Global Meat Market">오늘의 축산물 시장 뉴스</h2>
+      <p class="section-desc reveal reveal-delay-2" data-kr="가격·수급·관세 소식을 평일마다 정리합니다." data-en="Prices, supply and tariffs, every weekday.">가격·수급·관세 소식을 평일마다 정리합니다.</p>
     </div>
     <a href="/reports" class="insights-link reveal reveal-delay-2">
-      <span data-kr="지난 리포트 보기" data-en="View past reports">지난 리포트 보기</span>
+      <span data-kr="지난 뉴스 전체 보기" data-en="All past news">지난 뉴스 전체 보기</span>
       <svg class="icon"><use href="#i-arrow-right"/></svg>
     </a>
   </div>
@@ -1586,7 +1625,7 @@
         <li><a href="#services" data-kr="서비스" data-en="Services">서비스</a></li>
         <li><a href="#brands" data-kr="수입 브랜드" data-en="Brands">수입 브랜드</a></li>
         <li><a href="#capabilities" data-kr="역량" data-en="Capabilities">역량</a></li>
-        <li><a href="#insights" data-kr="인사이트" data-en="Insights">인사이트</a></li>
+        <li><a href="#insights" data-kr="시장 뉴스" data-en="Market News">시장 뉴스</a></li>
         <li><a href="#contact" data-kr="문의" data-en="Contact">문의</a></li>
       </ul>
     </div>
@@ -1732,20 +1771,51 @@
     });
   }, { passive: true });
 
-  // Market insights: latest cards. Clicking one opens the popup (shared.js)
+  // Market news: the latest as a large card, the others as a list. Clicking one opens the popup (shared.js)
   const insightsGrid = document.querySelector('.insights-grid');
 
   function renderReports(list) {
-    insightsGrid.replaceChildren(...list.map((r, i) => {
-      const card = make('article', 'insight-card reveal' + (i ? ' reveal-delay-' + i : ''), '');
-      const more = make('button', 'insight-readmore', '자세히 보기 →', 'Read more →');
-      more.type = 'button';
-      card.append(reportMeta(r), make('h3', 'insight-title', r.title, r.titleEn), reportLead(r), more);
-      card.addEventListener('click', () => openReport(r, more));
-      return card;
-    }));
-    insightsGrid.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const [top, ...rest] = list;
+    const lead = make('article', 'lead-card', '');
+    const more = make('button', 'insight-readmore', '자세히 보기 →', 'Read more →');
+    more.type = 'button';
+    lead.append(reportMeta(top));
+    if (top.figure) {
+      lead.append(make('div', 'figure', top.figure), make('div', 'figure-label', top.figureLabel, top.figureLabelEn));
+    }
+    lead.append(make('h3', '', top.title, top.titleEn), reportLead(top), more);
+    lead.addEventListener('click', () => openReport(top, more, list));
+
+    const rows = make('div', 'news-list', '');
+    rest.forEach(r => {
+      const row = make('article', 'news-row' + (r.figure ? '' : ' no-figure'), '');
+      const body = make('div', '', '');
+      const title = make('h3', '', '');
+      const button = make('button', '', r.title, r.titleEn);
+      button.type = 'button';
+      title.append(button);
+      body.append(reportMeta(r), title);
+      if (r.figure) row.append(make('div', 'figure', r.figure));
+      row.append(body);
+      row.addEventListener('click', () => openReport(r, button, list));
+      rows.append(row);
+    });
+    insightsGrid.replaceChildren(lead, rows);
+    insightsGrid.classList.add('ready');
     if (isEnglish()) applyLang('en');
+  }
+
+  // Latest news line on the opening screen
+  function renderHeroNews(list) {
+    const bar = document.getElementById('heroNews');
+    const r = list[0];
+    bar.append(make('b', '', '최신 뉴스', 'Latest news'), make('time', '', r.date.slice(5)), make('span', 't', r.title, r.titleEn));
+    // Skip the figure when the title already says it
+    const compact = text => text.replace(/\s/g, '').replace(/−/g, '-');
+    if (r.figure && !compact(r.title).includes(compact(r.figure))) bar.append(make('span', 'n', r.figure));
+    bar.append(make('span', 'go', '자세히 →', 'Read →'));
+    bar.addEventListener('click', () => openReport(r, bar, list));
+    bar.hidden = false;
   }
 
   (async function() {
@@ -1765,6 +1835,7 @@
       const res = await fetch('/api/reports');
       if (res.ok) list = await res.json();
     } catch (e) {}
+    if (list.length) renderHeroNews(list);
     renderReports(list.length ? list : fallback);
   })();
 

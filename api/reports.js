@@ -28,12 +28,12 @@ async function queryPublished(pageSize, cursor) {
 
 export default async function handler(req, res) {
   try {
-    // ?all=1 returns every published report (archive page), otherwise the latest 3
+    // ?all=1 returns every published report (archive page), otherwise the latest 5
     const all = req.query?.all === '1';
     const pages = [];
     let cursor;
     do {
-      const data = await queryPublished(all ? 100 : 3, cursor);
+      const data = await queryPublished(all ? 100 : 5, cursor);
       pages.push(...data.results);
       cursor = all && data.has_more ? data.next_cursor : undefined;
     } while (cursor);
@@ -68,7 +68,15 @@ export default async function handler(req, res) {
       const excerptEn = plain(props['Summary_EN']) || excerpt;
       const briefEn = plain(props['한줄요약_EN']);
 
-      return { id: page.id, title, titleEn, date, category, brief, briefEn, excerpt, excerptEn };
+      // Key figure shown large, with a line saying what it measures (empty on older posts)
+      const figure = plain(props['핵심숫자']);
+      const figureLabel = plain(props['숫자설명']);
+      const figureLabelEn = plain(props['숫자설명_EN']) || figureLabel;
+
+      return {
+        id: page.id, title, titleEn, date, category, brief, briefEn,
+        figure, figureLabel, figureLabelEn, excerpt, excerptEn,
+      };
     });
 
     res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate');

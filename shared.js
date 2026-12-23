@@ -71,9 +71,26 @@ function parseReport(text) {
   return blocks;
 }
 
+// Meat topics. A report can belong to several
+const TOPICS = [
+  ['소고기', 'Beef', /소고기|쇠고기|우육|비육|비프|거세우|생우|생체소|소값|소 (?:도축|사육|가격)|피더|EYCI|와규/],
+  ['돼지고기', 'Pork', /돼지|돈육|돈가|번식돈|삼겹/],
+  ['가금류', 'Poultry', /닭|가금|육계|브로일러|계육|오리|칠면조/],
+];
+
+// Label for one report: the meat named first in the figure's label, else in the title
+function reportTopic(r) {
+  for (const text of [r.figureLabel || '', r.title]) {
+    const first = TOPICS.map(t => [text.search(t[2]), t]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0])[0];
+    if (first) return first[1];
+  }
+  return ['시장 전반', 'Market'];
+}
+
 function reportMeta(r) {
+  const [kr, en] = reportTopic(r);
   const meta = make('div', 'insight-meta', '');
-  meta.append(make('span', 'insight-date', r.date), make('span', 'insight-category', r.category));
+  meta.append(make('span', 'insight-date', r.date), make('span', 'insight-category', kr, en));
   return meta;
 }
 
@@ -114,19 +131,69 @@ document.body.insertAdjacentHTML('beforeend', `
       <button class="modal-close" aria-label="닫기 / Close" onclick="closeModal('insight')">×</button>
     </div>
     <div class="modal-body" tabindex="-1" id="reportContent"></div>
+    <div class="report-nav">
+      <button type="button" id="reportNewer"></button>
+      <button type="button" id="reportOlder"></button>
+      <button type="button" id="reportCopy"></button>
+    </div>
   </div>
 </div>`);
 
-function openReport(r, opener) {
-  const en = isEnglish();
-  const title = make('h2', 'report-title', en ? r.titleEn : r.title);
+// `list` is what the newer/older buttons step through
+function openReport(r, opener, list) {
+  const pick = (kr, en) => isEnglish() ? (en || kr) : kr;
+  const title = make('h2', 'report-title', pick(r.title, r.titleEn));
   title.id = 'reportTitle';
+  const parts = [reportMeta(r), title];
+  if (r.figure) {
+    const figure = make('div', 'report-figure', '');
+    figure.append(make('strong', '', r.figure), make('span', '', pick(r.figureLabel, r.figureLabelEn)));
+    parts.push(figure);
+  }
+  if (r.brief) parts.push(make('p', 'report-lead', pick(r.brief, r.briefEn)));
+
   const text = make('div', 'report-text', '');
-  text.append(...parseReport(en ? r.excerptEn : r.excerpt).map(b => make(b.tag, b.className || '', b.text)));
+  const toElement = b => make(b.tag, b.className || '', b.text);
+  const blocks = parseReport(pick(r.excerpt, r.excerptEn));
+  // What it means for Korea comes first, in its own box
+  const at = blocks.findIndex(b => b.tag === 'h3' && /한국 시장 영향|Impact on Korea/i.test(b.text));
+  if (at >= 0) {
+    let end = at + 1;
+    while (blocks[end] && blocks[end].tag === 'p' && !blocks[end].className) end++;
+    const box = make('div', 'report-impact', '');
+    box.append(...blocks.splice(at, end - at).map(toElement));
+    text.append(box);
+  }
+  text.append(...blocks.map(toElement));
+
   const content = document.getElementById('reportContent');
-  content.replaceChildren(reportMeta(r), title, text);
+  content.replaceChildren(...parts, text);
+  if (isEnglish()) content.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en; });
+
+  const index = list.indexOf(r);
+  const step = (id, label, to) => {
+    const button = document.getElementById(id);
+    button.textContent = label;
+    button.disabled = !to;
+    button.onclick = () => openReport(to, opener, list);
+  };
+  step('reportNewer', pick('← 최근 글', '← Newer'), list[index - 1]);
+  step('reportOlder', pick('지난 글 →', 'Older →'), index < 0 ? undefined : list[index + 1]);
+  const copy = document.getElementById('reportCopy');
+  copy.hidden = !r.id;
+  copy.textContent = pick('링크 복사', 'Copy link');
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(location.origin + '/reports#' + r.id);
+      copy.textContent = pick('복사했습니다', 'Copied');
+    } catch (e) {
+      copy.textContent = pick('복사하지 못했습니다', 'Copy failed');
+    }
+  };
+
   lastFocus = opener;
   openModal('insight');
   content.scrollTop = 0;
   content.focus();
+  document.dispatchEvent(new CustomEvent('reportopen', { detail: r }));
 }

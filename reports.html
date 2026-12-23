@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>글로벌 축산물 시장 리포트 | FOODIVERSE</title>
-  <meta name="description" content="소고기·돼지고기·가금류 가격과 수급, 수출입 이슈를 정리한 푸디버스 시장 리포트 모음입니다.">
+  <title>글로벌 축산물 시장 뉴스 | FOODIVERSE</title>
+  <meta name="description" content="소고기·돼지고기·가금류 가격과 수급, 수출입 이슈를 정리한 푸디버스 시장 뉴스 모음입니다.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@
       padding: 1.4rem 0; border-top: 1px solid var(--border); cursor: pointer;
     }
     .row .insight-meta { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding-top: 0.25rem; }
-    .row h3 { font-size: 1.08rem; line-height: 1.45; }
+    .row h3 { font-size: 1.15rem; line-height: 1.45; }
     .row h3 button {
       font: inherit; font-weight: 700; color: inherit; text-align: left; word-break: keep-all;
       background: none; border: none; padding: 0; cursor: pointer;
@@ -85,7 +85,7 @@
 </header>
 
 <main>
-  <h1 data-kr="글로벌 축산물 시장 리포트" data-en="Global Meat Market Reports">글로벌 축산물 시장 리포트</h1>
+  <h1 data-kr="글로벌 축산물 시장 뉴스" data-en="Global Meat Market News">글로벌 축산물 시장 뉴스</h1>
   <p class="intro" data-kr="소고기·돼지고기·가금류 가격과 수급, 수출입 이슈를 평일마다 정리합니다." data-en="Prices, supply and trade news for beef, pork and poultry, every weekday.">소고기·돼지고기·가금류 가격과 수급, 수출입 이슈를 평일마다 정리합니다.</p>
   <div class="tools">
     <div class="topics" id="topics"></div>
@@ -97,26 +97,24 @@
 </main>
 
 <footer>
-  <span data-kr="리포트 구독과 거래 문의:" data-en="Subscriptions and partnership:">리포트 구독과 거래 문의:</span>
+  <span data-kr="뉴스 구독과 거래 문의:" data-en="Subscriptions and partnership:">뉴스 구독과 거래 문의:</span>
   <a href="/#contact" data-kr="문의 양식" data-en="Contact form">문의 양식</a><br>
   © 2026 ㈜푸디버스 FOODIVERSE INC.
 </footer>
 
 <script src="shared.js"></script>
 <script>
-  // Topics are read from the Korean title; a report can belong to several
-  const TOPICS = [
-    ['전체', 'All', /./],
-    ['소고기', 'Beef', /소고기|쇠고기|비육|비프|거세우|생우|소값|소 (?:도축|사육|가격)|피더|EYCI|와규|육류/],
-    ['돼지고기', 'Pork', /돼지|돈육|돈가|번식돈|삼겹|육류/],
-    ['가금류', 'Poultry', /닭|가금|육계|브로일러|계육|오리|칠면조|육류/],
-    ['무역·관세', 'Trade', /관세|수입|수출|무역|TRQ|세이프가드|검역|FTA/],
+  // Filters are read from the Korean title; "육류" covers every meat
+  const FILTERS = [
+    ['전체', 'All', () => true],
+    ...TOPICS.map(([kr, en, words]) => [kr, en, title => words.test(title) || /육류/.test(title)]),
+    ['무역·관세', 'Trade', title => /관세|수입|수출|무역|TRQ|세이프가드|검역|FTA/.test(title)],
   ];
   const PAGE = 20;
   const $ = id => document.getElementById(id);
   let all = [], topic = 0, shown = PAGE, state = 'loading';
 
-  TOPICS.forEach(([kr, en], i) => {
+  FILTERS.forEach(([kr, en], i) => {
     const b = make('button', '', kr, en);
     b.type = 'button';
     b.addEventListener('click', () => { topic = i; shown = PAGE; render(); });
@@ -127,13 +125,13 @@
     const en = isEnglish();
     [...$('topics').children].forEach((b, i) => b.setAttribute('aria-pressed', i === topic));
     const words = $('search').value.toLowerCase().split(/\s+/).filter(Boolean);
-    const found = all.filter(r => TOPICS[topic][2].test(r.title)
+    const found = all.filter(r => FILTERS[topic][2](r.title)
       && words.every(w => r.searchText.includes(w)));
 
     $('status').textContent = state === 'loading' ? (en ? 'Loading…' : '불러오는 중입니다…')
-      : state === 'error' ? (en ? 'Could not load the reports. Please try again later.' : '리포트를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.')
-      : found.length ? (en ? `${found.length} reports` : `리포트 ${found.length}건`)
-      : (en ? 'No reports found.' : '찾는 리포트가 없습니다.');
+      : state === 'error' ? (en ? 'Could not load the reports. Please try again later.' : '뉴스를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.')
+      : found.length ? (en ? `${found.length} reports` : `뉴스 ${found.length}건`)
+      : (en ? 'No reports found.' : '찾는 뉴스가 없습니다.');
 
     let month = '';
     const nodes = [];
@@ -152,8 +150,10 @@
       const lead = reportLead(r);
       lead.textContent = en ? lead.dataset.en : lead.dataset.kr;
       body.append(title, lead);
-      row.append(reportMeta(r), body);
-      row.addEventListener('click', () => { show(r, button); });
+      const meta = reportMeta(r);
+      if (en) meta.lastChild.textContent = meta.lastChild.dataset.en;
+      row.append(meta, body);
+      row.addEventListener('click', () => { openReport(r, button, found); });
       nodes.push(row);
     });
     $('list').replaceChildren(...nodes);
@@ -161,13 +161,12 @@
   }
 
   // Each report has its own address (/reports#<id>) so a single one can be sent
-  function show(r, opener) {
-    history.replaceState(null, '', '#' + r.id);
-    openReport(r, opener);
-  }
+  document.addEventListener('reportopen', e => {
+    history.replaceState(null, '', '#' + e.detail.id);
+  });
   function openFromAddress() {
     const r = all.find(x => x.id === location.hash.slice(1));
-    if (r) openReport(r, null);
+    if (r) openReport(r, null, all);
   }
   document.addEventListener('reportclose', () => {
     history.replaceState(null, '', location.pathname + location.search);
