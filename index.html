@@ -1160,8 +1160,8 @@
     </div>
     <dl class="about-facts reveal reveal-delay-2">
       <div><dt data-kr="설립" data-en="Founded">설립</dt><dd data-kr="2012년" data-en="2012">2012년</dd></div>
-      <div><dt data-kr="취급 축종" data-en="Products">취급 축종</dt><dd data-kr="소고기 · 돼지고기 · 양고기" data-en="Beef · Pork · Lamb">소고기 · 돼지고기 · 양고기</dd></div>
-      <div><dt data-kr="수입 산지" data-en="Origins">수입 산지</dt><dd data-kr="미국 · 캐나다 · 유럽 · 호주 · 뉴질랜드" data-en="USA · Canada · Europe · Australia · New Zealand">미국 · 캐나다 · 유럽 · 호주 · 뉴질랜드</dd></div>
+      <div><dt data-kr="취급 축종" data-en="Products">취급 축종</dt><dd data-kr="소고기 · 돼지고기 · 양고기 · 닭고기" data-en="Beef · Pork · Lamb · Chicken">소고기 · 돼지고기 · 양고기 · 닭고기</dd></div>
+      <div><dt data-kr="수입 산지" data-en="Origins">수입 산지</dt><dd data-kr="미국 · 캐나다 · 유럽 · 호주 · 뉴질랜드 · 태국" data-en="USA · Canada · Europe · Australia · New Zealand · Thailand">미국 · 캐나다 · 유럽 · 호주 · 뉴질랜드 · 태국</dd></div>
       <div><dt data-kr="공급 채널" data-en="Channels">공급 채널</dt><dd data-kr="호텔 · 레스토랑 · 프랜차이즈 · 대형 유통 · 제조" data-en="Hotels · Restaurants · Franchises · Retail · Manufacturing">호텔 · 레스토랑 · 프랜차이즈 · 대형 유통 · 제조</dd></div>
     </dl>
   </div>
@@ -1177,9 +1177,9 @@
       data-kr="전세계에서 한국의 식탁으로"
       data-en="From the World to Korean Tables">전세계에서 한국의 식탁으로</h2>
   <p class="section-desc reveal reveal-delay-2"
-     data-kr="미국·캐나다·유럽·호주·뉴질랜드 — 세계 주요 프리미엄 축산물 생산지에서 직수입합니다."
-     data-en="Direct imports from the world's top premium meat origins — USA, Canada, Europe, Australia, and New Zealand.">
-    미국·캐나다·유럽·호주·뉴질랜드 — 세계 주요 프리미엄 축산물 생산지에서 직수입합니다.
+     data-kr="미국·캐나다·유럽·호주·뉴질랜드·태국 — 세계 주요 프리미엄 축산물 생산지에서 직수입합니다."
+     data-en="Direct imports from the world's top premium meat origins — USA, Canada, Europe, Australia, New Zealand, and Thailand.">
+    미국·캐나다·유럽·호주·뉴질랜드·태국 — 세계 주요 프리미엄 축산물 생산지에서 직수입합니다.
   </p>
   <div class="map-wrap reveal reveal-delay-3" id="mapWrap">
     <svg class="map-svg" viewBox="0 0 1600 716" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Global sourcing network">
@@ -1204,6 +1204,7 @@
       <path id="r-esp" class="map-route" pathLength="100" d="M94,202 C250,120 520,150 700,258"/>
       <path id="r-can" class="map-route" pathLength="100" d="M1314,137 C1130,30 850,90 700,258"/>
       <path id="r-usa" class="map-route" pathLength="100" d="M1363,244 C1180,150 880,170 700,258"/>
+      <path id="r-tha" class="map-route" pathLength="100" d="M568,374 C575,315 630,275 700,258"/>
       <path id="r-aus" class="map-route" pathLength="100" d="M785,578 C800,470 770,350 700,258"/>
       <path id="r-nz" class="map-route" pathLength="100" d="M923,667 C930,520 840,350 700,258"/>
 
@@ -1211,6 +1212,7 @@
       <circle class="map-dot" id="d-esp" r="5" cx="-30" cy="-30"/>
       <circle class="map-dot" id="d-can" r="5" cx="-30" cy="-30"/>
       <circle class="map-dot" id="d-usa" r="5" cx="-30" cy="-30"/>
+      <circle class="map-dot" id="d-tha" r="5" cx="-30" cy="-30"/>
       <circle class="map-dot" id="d-aus" r="5" cx="-30" cy="-30"/>
       <circle class="map-dot" id="d-nz" r="5" cx="-30" cy="-30"/>
 
@@ -1246,6 +1248,12 @@
         <text class="map-sublabel" x="1363" y="314" data-kr="소고기 (초이스·프라임)" data-en="Beef · Choice / Prime">소고기 (초이스·프라임)</text>
       </g>
       <g style="text-anchor:end">
+        <circle cx="568" cy="374" r="26" fill="url(#nodeGlow)" stroke="rgba(109,179,58,0.35)" stroke-width="1"/>
+        <circle cx="568" cy="374" r="11" class="map-node-src"/>
+        <text class="map-label" x="533" y="370" data-kr="태국" data-en="Thailand">태국</text>
+        <text class="map-sublabel" x="533" y="394" data-kr="닭고기" data-en="Chicken">닭고기</text>
+      </g>
+      <g style="text-anchor:end">
         <circle cx="785" cy="578" r="26" fill="url(#nodeGlow)" stroke="rgba(109,179,58,0.35)" stroke-width="1"/>
         <circle cx="785" cy="578" r="11" class="map-node-src"/>
         <text class="map-label" x="750" y="574" data-kr="호주" data-en="Australia">호주</text>
@@ -1264,6 +1272,7 @@
     <li><strong data-kr="유럽" data-en="Europe">유럽</strong><span data-kr="돼지고기 · 소고기" data-en="Pork &amp; Beef">돼지고기 · 소고기</span></li>
     <li><strong data-kr="캐나다" data-en="Canada">캐나다</strong><span data-kr="돼지고기" data-en="Pork">돼지고기</span></li>
     <li><strong data-kr="미국" data-en="USA">미국</strong><span data-kr="소고기 (초이스·프라임)" data-en="Beef · Choice / Prime">소고기 (초이스·프라임)</span></li>
+    <li><strong data-kr="태국" data-en="Thailand">태국</strong><span data-kr="닭고기" data-en="Chicken">닭고기</span></li>
     <li><strong data-kr="호주" data-en="Australia">호주</strong><span data-kr="와규 · 목초 소고기" data-en="Wagyu · Grass-fed Beef">와규 · 목초 소고기</span></li>
     <li><strong data-kr="뉴질랜드" data-en="N. Zealand">뉴질랜드</strong><span data-kr="소고기 · 양고기" data-en="Beef · Lamb">소고기 · 양고기</span></li>
   </ul>
@@ -1898,7 +1907,7 @@
     const mapObs = new IntersectionObserver(entries => {
       if (!entries[0].isIntersecting) return;
       // Draw routes sequentially
-      ['r-esp','r-can','r-usa','r-aus','r-nz'].forEach((id, i) => {
+      ['r-esp','r-can','r-usa','r-tha','r-aus','r-nz'].forEach((id, i) => {
         const el = document.getElementById(id);
         if (el) setTimeout(() => el.classList.add('draw'), i * 300);
       });
@@ -1906,6 +1915,7 @@
       animateDot('d-usa', 'r-usa', 3800, 1900);
       animateDot('d-can', 'r-can', 3500, 2200);
       animateDot('d-esp', 'r-esp', 2800, 2500);
+      animateDot('d-tha', 'r-tha', 2000, 2650);
       animateDot('d-aus', 'r-aus', 2200, 2800);
       animateDot('d-nz',  'r-nz',  2500, 3100);
       mapObs.disconnect();
