@@ -1,3 +1,7 @@
+// Notion splits text into several segments when part of it is bold or linked
+const plain = (prop) =>
+  (prop?.rich_text || []).map((t) => t.plain_text).join('');
+
 export default async function handler(req, res) {
   try {
     const response = await fetch(
@@ -33,7 +37,7 @@ export default async function handler(req, res) {
       let title = '';
       for (const key of Object.keys(props)) {
         if (props[key].type === 'title' && props[key].title.length > 0) {
-          title = props[key].title[0].plain_text;
+          title = props[key].title.map((t) => t.plain_text).join('');
           break;
         }
       }
@@ -45,17 +49,18 @@ export default async function handler(req, res) {
       // Category
       const category = props['\uC120\uD0DD']?.select?.name || '';
 
-      // Excerpt (Summary)
-      const excerpt =
-        props['Summary']?.rich_text?.[0]?.plain_text || '';
+      // Full text for the popup
+      const excerpt = plain(props['Summary']);
+
+      // Short summary for the card (empty on older posts)
+      const brief = plain(props['한줄요약']);
 
       // English fields
-      const titleEn =
-        props['Title_EN']?.rich_text?.[0]?.plain_text || title;
-      const excerptEn =
-        props['Summary_EN']?.rich_text?.[0]?.plain_text || excerpt;
+      const titleEn = plain(props['Title_EN']) || title;
+      const excerptEn = plain(props['Summary_EN']) || excerpt;
+      const briefEn = plain(props['한줄요약_EN']);
 
-      return { title, titleEn, date, category, excerpt, excerptEn };
+      return { title, titleEn, date, category, brief, briefEn, excerpt, excerptEn };
     });
 
     res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate');

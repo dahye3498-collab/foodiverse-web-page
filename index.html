@@ -633,18 +633,24 @@
     }
     .insight-title {
       font-family: 'Pretendard', 'Montserrat', sans-serif;
-      font-size: 1.05rem; font-weight: 800;
+      font-size: 1.3rem; font-weight: 800;
       color: var(--brown);
-      line-height: 1.45;
+      line-height: 1.4;
       word-break: keep-all;
     }
     .insight-excerpt {
       font-size: 0.84rem; line-height: 1.7;
       color: var(--brown-mid);
       word-break: keep-all;
-      flex: 1;
+    }
+    /* No short summary in Notion: show the start of the full text */
+    .insight-excerpt.clamp {
+      display: -webkit-box; -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
     }
     .insight-readmore {
+      margin-top: auto; align-self: flex-start;
+      background: none; border: none; padding: 0; cursor: pointer;
       display: inline-flex; align-items: center; gap: 0.45rem;
       font-family: 'Montserrat', sans-serif;
       font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
@@ -1063,7 +1069,7 @@
       .badge { font-size: 0.58rem; padding: 0.3rem 0.6rem; }
       .contact-item-value { font-size: 0.82rem; word-break: break-all; }
       .footer-tagline { font-size: 0.72rem; }
-      .insight-title { font-size: 0.92rem; }
+      .insight-title { font-size: 1.12rem; }
       .insight-excerpt { font-size: 0.78rem; }
       .service-card { padding: 1.8rem 1.4rem; }
       .service-desc { font-size: 0.8rem; }
@@ -1133,6 +1139,24 @@
     }
     .modal-body h3:first-child { margin-top: 0; }
     .modal-body p { margin-bottom: 0.8rem; }
+    .modal-body:focus { outline: none; }
+    .report-title {
+      font-family: 'Pretendard', 'Montserrat', sans-serif;
+      font-size: 1.35rem; font-weight: 800; line-height: 1.4;
+      color: var(--brown); word-break: keep-all;
+      margin: 0.8rem 0 1.2rem;
+    }
+    .modal-body .report-source {
+      margin: 1.4rem 0 0; padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--brown-light);
+    }
+    @media (max-width: 600px) {
+      .modal-overlay { padding: 1rem; }
+      .modal-header { padding: 1.1rem 1.3rem; }
+      .modal-body { padding: 1.4rem 1.3rem; }
+      .report-title { font-size: 1.15rem; }
+    }
 
     /* ── FLOATING KAKAO BUTTON ── */
     .kakao-float {
@@ -1880,6 +1904,23 @@
 </a>
 
 <!-- 개인정보처리방침 모달 -->
+<div class="modal-overlay" id="modal-insight" role="dialog" aria-modal="true" aria-labelledby="reportTitle" onclick="if(event.target===this)closeModal('insight')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title">Market Insights</span>
+      <button class="modal-close" aria-label="닫기 / Close" onclick="closeModal('insight')">×</button>
+    </div>
+    <div class="modal-body" tabindex="-1">
+      <div class="insight-meta">
+        <span class="insight-date" id="reportDate"></span>
+        <span class="insight-category" id="reportCategory"></span>
+      </div>
+      <h2 class="report-title" id="reportTitle"></h2>
+      <div id="reportBody"></div>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="modal-privacy" onclick="if(event.target===this)closeModal('privacy')">
   <div class="modal-box">
     <div class="modal-header">
@@ -2032,36 +2073,92 @@
     if (saved === 'en') applyLang('en');
   })();
 
-  // Load insights from Notion API
+  // Market insights: cards show a short summary, the popup shows the full text
+  const insightsGrid = document.querySelector('.insights-grid');
+  let reports = [];
+  let lastFocus = null;
+
+  // Splits a summary into headings ("[제목]" on its own line), paragraphs and the source line
+  function parseReport(text) {
+    const src = '(?:출처|Sources?)\\s*[:：]';
+    const m = text.match(new RegExp('\\s*\\((' + src + '[^]*)\\)\\s*$', 'i'))
+      || text.match(new RegExp('(?:^|\\n)\\s*(' + src + '[^]*)$', 'i'));
+    const body = m ? text.slice(0, m.index) : text;
+    const blocks = body.split('\n').map(s => s.trim()).filter(Boolean).map(line => {
+      const head = line.match(/^\[([^\[\]]+)\]$/);
+      return head ? { tag: 'h3', text: head[1] } : { tag: 'p', text: line };
+    });
+    if (m) blocks.push({ tag: 'p', text: m[1].trim(), className: 'report-source' });
+    return blocks;
+  }
+
+  function openReport(i, opener) {
+    const r = reports[i];
+    if (!r) return;
+    const en = document.documentElement.lang === 'en';
+    document.getElementById('reportDate').textContent = r.date;
+    document.getElementById('reportCategory').textContent = r.category;
+    document.getElementById('reportTitle').textContent = en ? r.titleEn : r.title;
+    document.getElementById('reportBody').replaceChildren(
+      ...parseReport(en ? r.excerptEn : r.excerpt).map(b => {
+        const el = document.createElement(b.tag);
+        el.textContent = b.text;
+        if (b.className) el.className = b.className;
+        return el;
+      })
+    );
+    lastFocus = opener;
+    openModal('insight');
+    const body = document.querySelector('#modal-insight .modal-body');
+    body.scrollTop = 0;
+    body.focus();
+  }
+
+  function renderReports(list) {
+    reports = list;
+    const make = (tag, className, kr, en) => {
+      const el = document.createElement(tag);
+      el.className = className;
+      el.textContent = kr;
+      if (en !== undefined) { el.dataset.kr = kr; el.dataset.en = en; }
+      return el;
+    };
+    insightsGrid.replaceChildren(...list.map((r, i) => {
+      const card = make('article', 'insight-card reveal' + (i ? ' reveal-delay-' + i : ''), '');
+      const meta = make('div', 'insight-meta', '');
+      meta.append(make('span', 'insight-date', r.date), make('span', 'insight-category', r.category));
+      // Without a short summary, start from the first body paragraph
+      const lead = text => (parseReport(text).find(b => b.tag === 'p') || { text }).text;
+      const excerpt = make('p', 'insight-excerpt' + (r.brief ? '' : ' clamp'),
+        r.brief || lead(r.excerpt), r.brief ? (r.briefEn || r.brief) : lead(r.excerptEn));
+      const more = make('button', 'insight-readmore', '자세히 보기 →', 'Read more →');
+      more.type = 'button';
+      card.append(meta, make('h3', 'insight-title', r.title, r.titleEn), excerpt, more);
+      card.addEventListener('click', () => openReport(i, more));
+      return card;
+    }));
+    insightsGrid.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    if (document.documentElement.lang === 'en') applyLang('en');
+  }
+
   (async function() {
+    // The built-in cards stay as a fallback when the API is unavailable
+    const fallback = [...insightsGrid.querySelectorAll('.insight-card')].map(card => {
+      const title = card.querySelector('.insight-title').dataset;
+      const excerpt = card.querySelector('.insight-excerpt').dataset;
+      return {
+        date: card.querySelector('.insight-date').textContent,
+        category: card.querySelector('.insight-category').textContent,
+        title: title.kr, titleEn: title.en,
+        excerpt: excerpt.kr, excerptEn: excerpt.en,
+      };
+    });
+    let list = [];
     try {
       const res = await fetch('/api/reports');
-      if (!res.ok) return;
-      const reports = await res.json();
-      if (!reports.length) return;
-
-      const grid = document.querySelector('.insights-grid');
-      const delays = ['', 'reveal-delay-1', 'reveal-delay-2'];
-
-      grid.innerHTML = reports.map((r, i) => `
-        <article class="insight-card reveal ${delays[i] || ''}">
-          <div class="insight-meta">
-            <span class="insight-date">${r.date}</span>
-            <span class="insight-category">${r.category}</span>
-          </div>
-          <h3 class="insight-title" data-kr="${r.title}" data-en="${r.titleEn}">${r.title}</h3>
-          <p class="insight-excerpt" data-kr="${r.excerpt}" data-en="${r.excerptEn}">${r.excerpt}</p>
-        </article>
-      `).join('');
-
-      grid.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-      // Apply current language to new cards
-      let curLang = 'kr';
-      try { curLang = localStorage.getItem('foodiverse_lang') || 'kr'; } catch (e) {}
-      if (curLang === 'en') applyLang('en');
-    } catch (e) {
-      // fallback: keep hardcoded cards
-    }
+      if (res.ok) list = await res.json();
+    } catch (e) {}
+    renderReports(list.length ? list : fallback);
   })();
 
   // Sourcing map
@@ -2211,10 +2308,11 @@
   function closeModal(id) {
     document.getElementById('modal-' + id).classList.remove('open');
     document.body.style.overflow = '';
+    if (id === 'insight' && lastFocus) { lastFocus.focus(); lastFocus = null; }
   }
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
-      ['privacy','terms'].forEach(closeModal);
+      ['privacy','terms','insight'].forEach(closeModal);
     }
   });
 </script>
