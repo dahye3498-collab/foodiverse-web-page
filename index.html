@@ -371,86 +371,50 @@
     .brands-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1px; background: var(--border);
-      border: 1px solid var(--border);
+      gap: 3rem 2.4rem;
     }
-    .brand-card {
-      background: var(--white);
-      padding: 2rem 1.8rem;
-      position: relative;
-      transition: background 0.25s, transform 0.2s;
-      cursor: default;
-      overflow: hidden;
+    .brand-group {
+      grid-column: span var(--n);
+      display: grid;
+      grid-template-columns: repeat(var(--n), 1fr);
+      gap: 1.3rem 2.4rem;
+      align-content: start;
+      border-top: 2px solid var(--brown);
+      padding-top: 1rem;
     }
-    .brand-card::before {
-      content: '';
-      position: absolute; left: 0; top: 0; bottom: 0;
-      width: 2px; background: var(--green);
-      transform: scaleY(0);
-      transform-origin: top;
-      transition: transform 0.3s ease;
-    }
-    .brand-card:hover {
-      background: var(--brown);
-      transform: translateY(-2px);
-    }
-    .brand-card:hover::before { transform: scaleY(1); }
-    .brand-card:hover .brand-name,
-    .brand-card:hover .brand-desc { color: var(--white); }
-    .brand-card:hover .brand-origin { color: var(--green); }
-    .brand-card:hover .brand-flag {
-      background: rgba(255,255,255,0.08);
-      border-color: rgba(255,255,255,0.2);
-      color: rgba(255,255,255,0.85);
-    }
-    .brand-flag {
-      position: absolute; top: 1.1rem; right: 1.1rem;
+    .brand-origin {
+      grid-column: 1 / -1;
       font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
-      font-size: 0.6rem; font-weight: 800;
-      letter-spacing: 0.15em;
-      padding: 0.25rem 0.55rem;
-      border: 1px solid var(--border);
-      background: var(--cream);
-      color: var(--brown-mid);
-      border-radius: 2px;
-      transition: all 0.25s;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--green-dark);
     }
     .brand-name {
       font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
-      font-size: 1.35rem; font-weight: 800;
-      color: var(--brown); margin-bottom: 0.3rem;
-      transition: color 0.2s;
-    }
-    .brand-origin {
-      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
-      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--green);
-      margin-bottom: 0.8rem;
-      transition: color 0.2s;
+      font-size: 1.5rem; font-weight: 800;
+      color: var(--brown); margin-bottom: 0.4rem;
     }
     .brand-desc {
-      font-size: 0.82rem; line-height: 1.7;
+      font-size: 0.86rem; line-height: 1.7;
       color: var(--brown-mid);
-      transition: color 0.2s;
+      word-break: keep-all;
     }
 
     /* ── CAPABILITIES ── */
-    #capabilities { background: var(--brown); }
+    #capabilities { background: #180B06; }
     #capabilities .section-tag { color: var(--green); }
     #capabilities .section-tag::before { background: var(--green); }
     #capabilities .section-title { color: var(--white); }
     #capabilities .section-desc { color: rgba(255,255,255,0.6); }
     .cap-grid {
       display: grid; grid-template-columns: 1fr 1fr;
-      gap: 2px; margin-top: 3.5rem;
-      background: rgba(255,255,255,0.08);
+      margin-top: 3.5rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 2px;
     }
     .cap-card {
-      background: rgba(255,255,255,0.04);
       padding: 2.5rem 2rem;
-      transition: background 0.25s;
     }
-    .cap-card:hover { background: rgba(109,179,58,0.15); }
+    .cap-card + .cap-card { border-left: 1px solid rgba(255,255,255,0.12); }
     .cap-icon {
       width: 52px; height: 52px;
       border-radius: 50%;
@@ -634,55 +598,6 @@
     }
     .form-submit:hover { background: var(--green-dark); }
 
-    /* ── PARTNER TICKER ── */
-    .partner-ticker {
-      background: var(--cream-dark);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 1.1rem 0;
-      display: flex; align-items: center; gap: 0;
-      overflow: hidden;
-    }
-    .ticker-label {
-      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
-      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--brown-light);
-      white-space: nowrap;
-      padding: 0 2rem 0 5vw;
-      border-right: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-    .ticker-track-wrap {
-      overflow: hidden; flex: 1;
-      mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
-    }
-    .ticker-track {
-      display: flex; align-items: center; gap: 0;
-      width: max-content;
-      animation: tickerScroll 28s linear infinite;
-    }
-    .ticker-track:hover { animation-play-state: paused; }
-    @keyframes tickerScroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-    .ticker-item {
-      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
-      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--brown);
-      padding: 0 2.5rem;
-      display: flex; align-items: center; gap: 0.5rem;
-      white-space: nowrap;
-      border-right: 1px solid var(--border);
-    }
-    .ticker-item em {
-      font-style: normal; font-size: 0.58rem; font-weight: 600;
-      color: var(--green); letter-spacing: 0.1em;
-      background: rgba(109,179,58,0.1);
-      padding: 0.15rem 0.4rem; border-radius: 2px;
-    }
-
     /* ── SOURCING MAP ── */
     #sourcing-map {
       background: #180B06;
@@ -745,7 +660,7 @@
     }
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      grid-template-columns: 2fr 1fr 1fr;
       gap: 3rem;
       padding-bottom: 3rem;
       border-bottom: 1px solid rgba(255,255,255,0.08);
@@ -806,25 +721,22 @@
       color: var(--white);
     }
     .footer-bottom {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 1rem;
+      display: flex; align-items: center;
+      flex-wrap: wrap; gap: 1rem 2rem;
       padding-top: 1.8rem;
     }
     .footer-copy {
       font-size: 0.72rem;
-      color: rgba(255,255,255,0.35);
+      color: rgba(255,255,255,0.55);
       letter-spacing: 0.02em;
     }
     .footer-legal {
       display: flex; align-items: center; justify-content: center;
       gap: 0.8rem;
-      padding: 0.9rem 5vw;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
-      font-size: 0.65rem; letter-spacing: 0.08em;
+      font-size: 0.75rem;
     }
     .footer-legal a {
-      text-decoration: none; color: rgba(255,255,255,0.35);
+      text-decoration: none; color: rgba(255,255,255,0.6);
       transition: color 0.2s;
     }
     .footer-legal a:hover { color: var(--green); }
@@ -915,9 +827,10 @@
       .stats-strip .kpi-item:nth-child(2)::after { display: none; }
       .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
       .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-      .brands-grid { grid-template-columns: 1fr 1fr; }
       .cap-grid { grid-template-columns: 1fr; }
+      .cap-card + .cap-card { border-left: none; border-top: 1px solid rgba(255,255,255,0.12); }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .footer-grid > :first-child { grid-column: 1 / -1; }
       section { padding: 5rem 6vw; }
       #sourcing-map { padding: 4rem 4vw 5rem; }
       nav .nav-links { display: none; }
@@ -934,12 +847,10 @@
       .flow-step { min-width: 60px; }
     }
     @media (max-width: 600px) {
-      #hero { padding: 100px 5vw 70px; }
-      .hero-sub { font-size: 0.88rem; }
-      .brands-grid { grid-template-columns: 1fr 1fr; }
+      #hero { padding: 120px 5vw 64px; min-height: 0; }
+      .hero-sub { font-size: 0.88rem; word-break: keep-all; text-wrap: balance; }
       .form-row { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.2rem; }
-      .footer-grid > :first-child, .footer-grid > :last-child { grid-column: 1 / -1; }
       .footer-bottom { flex-direction: column; text-align: center; }
       .hero-scroll { display: none; }
       .btn-primary, .btn-outline { padding: 0.9rem 1.6rem; font-size: 0.72rem; }
@@ -959,10 +870,10 @@
         border-bottom: 1px solid rgba(255,255,255,0.1);
       }
       .map-origins strong { color: var(--white); font-weight: 600; }
-      .brand-name { font-size: 1.1rem; }
-      .brand-desc { font-size: 0.78rem; }
-      .brand-card { padding: 1.1rem 1.2rem; }
-      .brand-flag { top: 0.9rem; right: 0.9rem; }
+      .brands-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+      .brand-group { grid-column: auto; grid-template-columns: 1fr; gap: 0.9rem; padding-top: 0.8rem; }
+      .brand-name { font-size: 1.15rem; margin-bottom: 0.15rem; }
+      .brand-desc { font-size: 0.82rem; line-height: 1.6; }
       .brands-more-text { font-size: 0.82rem; }
       .brands-more-text br { display: none; }
       .cap-card { padding: 2rem 1.5rem; }
@@ -987,11 +898,8 @@
       .service-icon { grid-row: span 2; margin: 0; }
       .about-facts > div { grid-template-columns: 5.5rem 1fr; padding: 0.9rem 0; font-size: 0.9rem; }
       .service-desc { font-size: 0.8rem; }
-      .ticker-label { font-size: 0.55rem; padding: 0 1rem 0 4vw; }
-      .ticker-item { font-size: 0.68rem; padding: 0 1.8rem; }
     }
     @media (max-width: 420px) {
-      .brands-grid { grid-template-columns: 1fr; }
       .stats-strip { grid-template-columns: 1fr 1fr; }
       .hero-logo img { width: min(300px, 85vw); }
       .hero-headline { font-size: clamp(1.4rem, 6vw, 1.8rem); }
@@ -1004,7 +912,6 @@
       .brands-more-headline { font-size: 1rem; }
       .cap-flow { flex-wrap: wrap; gap: 0.3rem; }
       .flow-step::after { display: none; }
-      .footer-legal { flex-direction: column; gap: 0.4rem; }
     }
 
     /* ── FLOATING KAKAO BUTTON ── */
@@ -1021,7 +928,7 @@
       cursor: pointer;
       border: none;
       text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s, visibility 0.2s;
     }
     .kakao-float:hover {
       transform: translateY(-3px);
@@ -1056,6 +963,7 @@
       .kakao-float { width: 48px; height: 48px; bottom: 1.2rem; right: 1.2rem; }
       .kakao-float svg { width: 24px; height: 24px; }
       .kakao-float-tooltip { display: none; }
+      .kakao-float.tucked { opacity: 0; visibility: hidden; }
     }
   </style>
 </head>
@@ -1079,7 +987,6 @@
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2L2 8l10 6 10-6-10-6zM2 16l10 6 10-6M2 12l10 6 10-6"/></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v13H.22zM8.5 8h4.37v1.78h.07c.61-1.15 2.1-2.36 4.33-2.36 4.62 0 5.47 3.04 5.47 7v6.58h-4.55v-5.83c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H8.5z"/></symbol>
     <symbol id="i-kakao" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.77 1.78 5.2 4.48 6.64L5.4 21.58c-.1.36.3.65.6.44l4.65-3.08c.44.04.89.06 1.35.06 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></symbol>
   </defs>
 </svg>
@@ -1130,8 +1037,8 @@
     <h1 class="hero-headline reveal reveal-delay-2" data-kr-html="World-Class Meat,&lt;br&gt;&lt;em&gt;Direct to Korea.&lt;/em&gt;" data-en-html="World-Class Meat,&lt;br&gt;&lt;em&gt;Direct to Korea.&lt;/em&gt;">
       World-Class Meat,<br><em>Direct to Korea.</em>
     </h1>
-    <p class="hero-sub reveal reveal-delay-3" data-kr-html="소고기·돼지고기·양고기의 글로벌 직수입 및 유통 전문 기업.&lt;br&gt;엄선된 글로벌 파트너십으로 최상위 품질의 축산물을 안정적으로 공급합니다." data-en-html="Specialists in global direct-import and distribution of beef, pork, and lamb.&lt;br&gt;Curated global partnerships deliver top-tier quality with reliable supply.">
-      소고기·돼지고기·양고기의 글로벌 직수입 및 유통 전문 기업.<br>
+    <p class="hero-sub reveal reveal-delay-3" data-kr-html="소고기·돼지고기·양고기·닭고기의 글로벌 직수입 및 유통 전문 기업.&lt;br&gt;엄선된 글로벌 파트너십으로 최상위 품질의 축산물을 안정적으로 공급합니다." data-en-html="Specialists in global direct-import and distribution of beef, pork, lamb, and chicken.&lt;br&gt;Curated global partnerships deliver top-tier quality with reliable supply.">
+      소고기·돼지고기·양고기·닭고기의 글로벌 직수입 및 유통 전문 기업.<br>
       엄선된 글로벌 파트너십으로 최상위 품질의 축산물을 안정적으로 공급합니다.
     </p>
     <div class="hero-actions reveal reveal-delay-4">
@@ -1363,59 +1270,59 @@
     </p>
   </div>
   <div class="brands-grid">
-    <div class="brand-card reveal">
-      <span class="brand-flag">USA</span>
-      <div class="brand-name">EXCEL</div>
-      <div class="brand-origin">USA · Beef</div>
-      <div class="brand-desc" data-kr="미국 최대 곡물비육 소고기 브랜드. 안정적 품질과 폭넓은 부위 라인업." data-en="America's largest grain-fed beef brand. Consistent quality across a wide cut lineup.">미국 최대 곡물비육 소고기 브랜드. 안정적 품질과 폭넓은 부위 라인업.</div>
+    <div class="brand-group reveal" style="--n:2">
+      <h3 class="brand-origin">USA</h3>
+      <div class="brand-item">
+        <div class="brand-name">EXCEL</div>
+        <div class="brand-desc" data-kr="미국 최대 곡물비육 소고기 브랜드. 안정적 품질과 폭넓은 부위 라인업." data-en="America's largest grain-fed beef brand. Consistent quality across a wide cut lineup.">미국 최대 곡물비육 소고기 브랜드. 안정적 품질과 폭넓은 부위 라인업.</div>
+      </div>
+      <div class="brand-item">
+        <div class="brand-name">SWIFT</div>
+        <div class="brand-desc" data-kr="신뢰할 수 있는 미국산 돼지고기·소고기 브랜드." data-en="Trusted U.S. pork and beef brand with proven quality.">신뢰할 수 있는 미국산 돼지고기·소고기 브랜드.</div>
+      </div>
     </div>
-    <div class="brand-card reveal reveal-delay-1">
-      <span class="brand-flag">AUS</span>
-      <div class="brand-name">AMG</div>
-      <div class="brand-origin">Australia · Wagyu</div>
-      <div class="brand-desc" data-kr="호주산 와규 및 목초비육 소고기. 탁월한 마블링과 풍미로 프리미엄 시장을 선도." data-en="Australian Wagyu and grass-fed beef. Leading the premium market with exceptional marbling and flavor.">호주산 와규 및 목초비육 소고기. 탁월한 마블링과 풍미로 프리미엄 시장을 선도.</div>
+    <div class="brand-group reveal" style="--n:1">
+      <h3 class="brand-origin">New Zealand</h3>
+      <div class="brand-item">
+        <div class="brand-name">ALLIANCE</div>
+        <div class="brand-desc" data-kr="100% 뉴질랜드 목초사육 소고기·양고기. 청정 자연 그대로의 깨끗한 맛." data-en="100% New Zealand grass-fed beef and lamb. Pure, clean taste from pristine nature.">100% 뉴질랜드 목초사육 소고기·양고기. 청정 자연 그대로의 깨끗한 맛.</div>
+      </div>
     </div>
-    <div class="brand-card reveal reveal-delay-2">
-      <span class="brand-flag">NZL</span>
-      <div class="brand-name">ALLIANCE</div>
-      <div class="brand-origin">New Zealand · Beef &amp; Lamb</div>
-      <div class="brand-desc" data-kr="100% 뉴질랜드 목초사육 소고기·양고기. 청정 자연 그대로의 깨끗한 맛." data-en="100% New Zealand grass-fed beef and lamb. Pure, clean taste from pristine nature.">100% 뉴질랜드 목초사육 소고기·양고기. 청정 자연 그대로의 깨끗한 맛.</div>
+    <div class="brand-group reveal" style="--n:3">
+      <h3 class="brand-origin">Australia</h3>
+      <div class="brand-item">
+        <div class="brand-name">AMG</div>
+        <div class="brand-desc" data-kr="호주산 와규 및 목초비육 소고기. 탁월한 마블링과 풍미로 프리미엄 시장을 선도." data-en="Australian Wagyu and grass-fed beef. Leading the premium market with exceptional marbling and flavor.">호주산 와규 및 목초비육 소고기. 탁월한 마블링과 풍미로 프리미엄 시장을 선도.</div>
+      </div>
+      <div class="brand-item">
+        <div class="brand-name">TEYS</div>
+        <div class="brand-desc" data-kr="호주 프리미엄 곡물/목초 비육 소고기 전문 브랜드." data-en="Australia's specialist in premium grain- and grass-fed beef.">호주 프리미엄 곡물/목초 비육 소고기 전문 브랜드.</div>
+      </div>
+      <div class="brand-item">
+        <div class="brand-name">GBP</div>
+        <div class="brand-desc" data-kr="고품질 소고기 가공 전문 브랜드. 다양한 부위와 규격 대응." data-en="Specialist in high-quality beef processing. Wide range of cuts and specifications.">고품질 소고기 가공 전문 브랜드. 다양한 부위와 규격 대응.</div>
+      </div>
     </div>
-    <div class="brand-card reveal">
-      <span class="brand-flag">AUS</span>
-      <div class="brand-name">TEYS</div>
-      <div class="brand-origin">Australia</div>
-      <div class="brand-desc" data-kr="호주 프리미엄 곡물/목초 비육 소고기 전문 브랜드." data-en="Australia's specialist in premium grain- and grass-fed beef.">호주 프리미엄 곡물/목초 비육 소고기 전문 브랜드.</div>
+    <div class="brand-group reveal" style="--n:1">
+      <h3 class="brand-origin">Canada</h3>
+      <div class="brand-item">
+        <div class="brand-name">OLYMEL</div>
+        <div class="brand-desc" data-kr="캐나다 프리미엄 돼지고기 전문 브랜드. 높은 위생 기준과 일관된 품질." data-en="Canada's premium pork specialist. High hygiene standards and consistent quality.">캐나다 프리미엄 돼지고기 전문 브랜드. 높은 위생 기준과 일관된 품질.</div>
+      </div>
     </div>
-    <div class="brand-card reveal reveal-delay-1">
-      <span class="brand-flag">AUS</span>
-      <div class="brand-name">GBP</div>
-      <div class="brand-origin">Australia</div>
-      <div class="brand-desc" data-kr="고품질 소고기 가공 전문 브랜드. 다양한 부위와 규격 대응." data-en="Specialist in high-quality beef processing. Wide range of cuts and specifications.">고품질 소고기 가공 전문 브랜드. 다양한 부위와 규격 대응.</div>
+    <div class="brand-group reveal" style="--n:1">
+      <h3 class="brand-origin">Spain</h3>
+      <div class="brand-item">
+        <div class="brand-name">BATALLE</div>
+        <div class="brand-desc" data-kr="'El Único' 스페인 두록 돼지고기. 독보적인 풍미와 고급스러운 육질." data-en="'El Único' — Spanish Duroc pork. Unrivaled flavor and premium texture.">'El Único' 스페인 두록 돼지고기. 독보적인 풍미와 고급스러운 육질.</div>
+      </div>
     </div>
-    <div class="brand-card reveal reveal-delay-2">
-      <span class="brand-flag">GLB</span>
-      <div class="brand-name">JBS</div>
-      <div class="brand-origin">Global</div>
-      <div class="brand-desc" data-kr="세계 최대 단백질 기업. 안정적 대량 공급 및 글로벌 품질 기준." data-en="The world's largest protein company. Reliable large-scale supply to global quality standards.">세계 최대 단백질 기업. 안정적 대량 공급 및 글로벌 품질 기준.</div>
-    </div>
-    <div class="brand-card reveal">
-      <span class="brand-flag">USA</span>
-      <div class="brand-name">SWIFT</div>
-      <div class="brand-origin">USA</div>
-      <div class="brand-desc" data-kr="신뢰할 수 있는 미국산 돼지고기·소고기 브랜드." data-en="Trusted U.S. pork and beef brand with proven quality.">신뢰할 수 있는 미국산 돼지고기·소고기 브랜드.</div>
-    </div>
-    <div class="brand-card reveal reveal-delay-1">
-      <span class="brand-flag">CAN</span>
-      <div class="brand-name">OLYMEL</div>
-      <div class="brand-origin">Canada</div>
-      <div class="brand-desc" data-kr="캐나다 프리미엄 돼지고기 전문 브랜드. 높은 위생 기준과 일관된 품질." data-en="Canada's premium pork specialist. High hygiene standards and consistent quality.">캐나다 프리미엄 돼지고기 전문 브랜드. 높은 위생 기준과 일관된 품질.</div>
-    </div>
-    <div class="brand-card reveal reveal-delay-2">
-      <span class="brand-flag">ESP</span>
-      <div class="brand-name">BATALLE</div>
-      <div class="brand-origin">Spain</div>
-      <div class="brand-desc" data-kr="'El Único' 스페인 두록 돼지고기. 독보적인 풍미와 고급스러운 육질." data-en="'El Único' — Spanish Duroc pork. Unrivaled flavor and premium texture.">'El Único' 스페인 두록 돼지고기. 독보적인 풍미와 고급스러운 육질.</div>
+    <div class="brand-group reveal" style="--n:1">
+      <h3 class="brand-origin">Global</h3>
+      <div class="brand-item">
+        <div class="brand-name">JBS</div>
+        <div class="brand-desc" data-kr="세계 최대 단백질 기업. 안정적 대량 공급 및 글로벌 품질 기준." data-en="The world's largest protein company. Reliable large-scale supply to global quality standards.">세계 최대 단백질 기업. 안정적 대량 공급 및 글로벌 품질 기준.</div>
+      </div>
     </div>
   </div>
 
@@ -1432,34 +1339,6 @@
     </div>
   </div>
 </section>
-
-<!-- PARTNER TICKER -->
-<div class="partner-ticker">
-  <div class="ticker-label" data-kr="직수입 파트너" data-en="Direct Import Partners">직수입 파트너</div>
-  <div class="ticker-track-wrap">
-    <div class="ticker-track">
-      <span class="ticker-item"><em>USA</em> EXCEL</span>
-      <span class="ticker-item"><em>AUS</em> AMG</span>
-      <span class="ticker-item"><em>NZL</em> ALLIANCE</span>
-      <span class="ticker-item"><em>AUS</em> TEYS</span>
-      <span class="ticker-item"><em>AUS</em> GBP</span>
-      <span class="ticker-item"><em>GLB</em> JBS</span>
-      <span class="ticker-item"><em>USA</em> SWIFT</span>
-      <span class="ticker-item"><em>CAN</em> OLYMEL</span>
-      <span class="ticker-item"><em>ESP</em> BATALLE</span>
-      <!-- 반복 (seamless loop) -->
-      <span class="ticker-item"><em>USA</em> EXCEL</span>
-      <span class="ticker-item"><em>AUS</em> AMG</span>
-      <span class="ticker-item"><em>NZL</em> ALLIANCE</span>
-      <span class="ticker-item"><em>AUS</em> TEYS</span>
-      <span class="ticker-item"><em>AUS</em> GBP</span>
-      <span class="ticker-item"><em>GLB</em> JBS</span>
-      <span class="ticker-item"><em>USA</em> SWIFT</span>
-      <span class="ticker-item"><em>CAN</em> OLYMEL</span>
-      <span class="ticker-item"><em>ESP</em> BATALLE</span>
-    </div>
-  </div>
-</div>
 
 <!-- CAPABILITIES -->
 <section id="capabilities">
@@ -1697,7 +1576,6 @@
       <div class="footer-social">
         <a href="#contact" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
         <a href="https://pf.kakao.com/_mxogqG" target="_blank" rel="noopener noreferrer" aria-label="Kakao"><svg class="icon"><use href="#i-kakao"/></svg></a>
-        <a href="https://www.linkedin.com" target="_blank" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
       </div>
     </div>
 
@@ -1728,37 +1606,15 @@
         </li>
       </ul>
     </div>
-
-    <div>
-      <div class="footer-col-title" data-kr="Contact" data-en="Contact">Contact</div>
-      <ul class="footer-list">
-        <li>
-          <span class="label">Address</span>
-          <span data-kr="대한민국 서울" data-en="Seoul, Korea">대한민국 서울</span>
-        </li>
-        <li>
-          <span class="label">Phone</span>
-          <a href="tel:+82222998912">+82 2-2299-8912</a>
-        </li>
-        <li>
-          <span class="label">Email</span>
-          <a href="mailto:import@foodiverse.co.kr">import@foodiverse.co.kr</a>
-        </li>
-        <li>
-          <span class="label">Hours</span>
-          <span data-kr="평일 09:00 — 18:00" data-en="Mon-Fri 09:00 — 18:00">평일 09:00 — 18:00</span>
-        </li>
-      </ul>
-    </div>
   </div>
 
   <div class="footer-bottom">
     <div class="footer-copy">© 2026 ㈜푸디버스 FOODIVERSE INC. All rights reserved.</div>
-  </div>
-  <div class="footer-legal">
-    <a href="#" onclick="openModal('privacy');return false;" data-kr="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
-    <span>|</span>
-    <a href="#" onclick="openModal('terms');return false;" data-kr="이용약관" data-en="Terms">이용약관</a>
+    <div class="footer-legal">
+      <a href="#" onclick="openModal('privacy');return false;" data-kr="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+      <span>|</span>
+      <a href="#" onclick="openModal('terms');return false;" data-kr="이용약관" data-en="Terms">이용약관</a>
+    </div>
   </div>
 </footer>
 
@@ -1953,6 +1809,17 @@
       mapObs.disconnect();
     }, { threshold: 0.2 });
     mapObs.observe(wrap);
+  })();
+
+  // Phones: keep the Kakao button off the opening screen, where it covers the figures
+  (function() {
+    const button = document.getElementById('kakaoFloat');
+    const visible = new Set();
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
+      button.classList.toggle('tucked', visible.size > 0);
+    });
+    document.querySelectorAll('#hero, .stats-strip').forEach(el => obs.observe(el));
   })();
 
   // Footer email icon → focus contact email field
