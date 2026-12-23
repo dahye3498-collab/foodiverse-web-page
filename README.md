@@ -88,7 +88,14 @@ Notion DB에 draft 카드 저장 (게시=false)
 `Summary`는 줄바꿈으로 문단을 나눕니다. `[배경]`처럼 대괄호만 있는 줄은 소제목, `출처:`로 시작하는 마지막 줄은 출처로 표시됩니다.
 노션 항목 이름을 바꾸면 화면에 나오지 않습니다.
 
+### 지난 리포트 페이지 (`/reports`)
+
+`게시`가 켜진 글이 모두 나옵니다. 숨기려면 노션에서 `게시`를 끄면 됩니다 (5분 캐시 후 반영).
+글을 열었을 때의 주소를 복사하면 그 글만 바로 열리는 링크가 됩니다.
+
 ### 관련 파일
+- 지난 리포트 페이지: [reports.html](reports.html)
+- 두 페이지가 함께 쓰는 팝업·언어 전환·카드 스타일: [shared.js](shared.js), [shared.css](shared.css)
 - 크론 로직: [api/cron-draft.js](api/cron-draft.js)
 - 카드 조회 API: [api/reports.js](api/reports.js)
 - 크론 스케줄: [vercel.json](vercel.json)

@@ -2,35 +2,43 @@
 const plain = (prop) =>
   (prop?.rich_text || []).map((t) => t.plain_text).join('');
 
+async function queryPublished(pageSize, cursor) {
+  const response = await fetch(
+    `https://api.notion.com/v1/databases/${process.env.NOTION_DB_ID}/query`,
+    {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${process.env.NOTION_TOKEN}`,
+        'Notion-Version': '2022-06-28',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        filter: { property: '게시', checkbox: { equals: true } },
+        sorts: [{ property: '날짜', direction: 'descending' }],
+        page_size: pageSize,
+        ...(cursor && { start_cursor: cursor }),
+      }),
+    }
+  );
+  if (!response.ok) {
+    throw new Error(`Notion API error: ${response.status}`);
+  }
+  return response.json();
+}
+
 export default async function handler(req, res) {
   try {
-    const response = await fetch(
-      `https://api.notion.com/v1/databases/${process.env.NOTION_DB_ID}/query`,
-      {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${process.env.NOTION_TOKEN}`,
-          'Notion-Version': '2022-06-28',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          filter: {
-            property: '\uAC8C\uC2DC',
-            checkbox: { equals: true },
-          },
-          sorts: [{ property: '\uB0A0\uC9DC', direction: 'descending' }],
-          page_size: 3,
-        }),
-      }
-    );
+    // ?all=1 returns every published report (archive page), otherwise the latest 3
+    const all = req.query?.all === '1';
+    const pages = [];
+    let cursor;
+    do {
+      const data = await queryPublished(all ? 100 : 3, cursor);
+      pages.push(...data.results);
+      cursor = all && data.has_more ? data.next_cursor : undefined;
+    } while (cursor);
 
-    if (!response.ok) {
-      throw new Error(`Notion API error: ${response.status}`);
-    }
-
-    const data = await response.json();
-
-    const reports = data.results.map((page) => {
+    const reports = pages.map((page) => {
       const props = page.properties;
 
       // Find title property (type: 'title')
@@ -60,7 +68,7 @@ export default async function handler(req, res) {
       const excerptEn = plain(props['Summary_EN']) || excerpt;
       const briefEn = plain(props['한줄요약_EN']);
 
-      return { title, titleEn, date, category, brief, briefEn, excerpt, excerptEn };
+      return { id: page.id, title, titleEn, date, category, brief, briefEn, excerpt, excerptEn };
     });
 
     res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate');

@@ -1,0 +1,184 @@
+/* Shared by index.html and reports.html */
+:root {
+  --cream: #F5F3EE;
+  --cream-dark: #EBE8E1;
+  --brown: #2C1810;
+  --brown-mid: #5D4A45;
+  --brown-light: #8A7A75;
+  --green: #6DB33A;
+  --green-dark: #4A8A1F;
+  --white: #FFFFFF;
+  --border: rgba(44,24,16,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--cream);
+  color: var(--brown);
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* ── KR / EN TOGGLE ── */
+.nav-lang {
+  display: inline-flex; align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+  background: var(--brown);
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.nav-lang button {
+  font: inherit; background: none;
+  border: none; cursor: pointer;
+  padding: 0.42rem 0.8rem;
+  color: rgba(255,255,255,0.5);
+  transition: all 0.18s;
+  line-height: 1;
+}
+.nav-lang button + button {
+  border-left: 1px solid rgba(255,255,255,0.15);
+}
+.nav-lang button.active {
+  background: var(--green);
+  color: var(--white);
+}
+.nav-lang button:not(.active):hover {
+  color: var(--white);
+}
+
+/* ── MARKET REPORTS ── */
+.insight-card {
+  background: var(--white);
+  padding: 2rem 1.8rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  display: flex; flex-direction: column; gap: 1rem;
+  cursor: pointer;
+}
+.insight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(44,24,16,0.08);
+  border-color: var(--green);
+}
+.insight-meta {
+  display: flex; align-items: center; gap: 0.8rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.64rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+.insight-date { color: var(--brown-light); }
+.insight-category {
+  white-space: nowrap;
+  color: var(--green);
+  padding: 0.2rem 0.5rem;
+  background: rgba(109,179,58,0.1);
+  border: 1px solid rgba(109,179,58,0.25);
+  border-radius: 2px;
+}
+.insight-title {
+  font-family: 'Pretendard', 'Montserrat', sans-serif;
+  font-size: 1.3rem; font-weight: 800;
+  color: var(--brown);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.insight-excerpt {
+  font-size: 0.84rem; line-height: 1.7;
+  color: var(--brown-mid);
+  word-break: keep-all;
+}
+/* No short summary in Notion: show the start of the full text */
+.insight-excerpt.clamp {
+  display: -webkit-box; -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+.insight-readmore {
+  margin-top: auto; align-self: flex-start;
+  background: none; border: none; padding: 0; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--brown);
+  transition: color 0.2s, gap 0.2s;
+}
+.insight-readmore .icon { width: 14px; height: 14px; stroke-width: 2; }
+.insight-card:hover .insight-readmore { color: var(--green); gap: 0.65rem; }
+
+@media (max-width: 600px) {
+  .insight-title { font-size: 1.12rem; }
+  .insight-excerpt { font-size: 0.78rem; }
+}
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(44,24,16,0.7);
+  backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+  padding: 2rem;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--white);
+  max-width: 720px; width: 100%;
+  max-height: 80vh;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.modal-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--brown);
+}
+.modal-close {
+  background: none; border: none; cursor: pointer;
+  color: var(--brown-light); font-size: 1.4rem; line-height: 1;
+  padding: 0.2rem 0.4rem;
+  transition: color 0.2s;
+}
+.modal-close:hover { color: var(--brown); }
+.modal-body {
+  padding: 2rem; overflow-y: auto;
+  font-size: 0.88rem; line-height: 1.8; color: var(--brown-mid);
+}
+.modal-body h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--brown);
+  margin: 1.6rem 0 0.6rem;
+}
+.modal-body h3:first-child { margin-top: 0; }
+.modal-body p { margin-bottom: 0.8rem; }
+.modal-body:focus { outline: none; }
+.report-title {
+  font-family: 'Pretendard', 'Montserrat', sans-serif;
+  font-size: 1.35rem; font-weight: 800; line-height: 1.4;
+  color: var(--brown); word-break: keep-all;
+  margin: 0.8rem 0 1.2rem;
+}
+.report-text { word-break: keep-all; overflow-wrap: anywhere; }
+.modal-body .report-source {
+  margin: 1.4rem 0 0; padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--brown-light);
+}
+@media (max-width: 600px) {
+  .modal-overlay { padding: 1rem; }
+  .modal-header { padding: 1.1rem 1.3rem; }
+  .modal-body { padding: 1.4rem 1.3rem; }
+  .report-title { font-size: 1.15rem; }
+}

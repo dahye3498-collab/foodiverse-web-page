@@ -8,33 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
   <style>
 /* CSS STARTS */
-    :root {
-      --cream: #F5F3EE;
-      --cream-dark: #EBE8E1;
-      --brown: #2C1810;
-      --brown-mid: #5D4A45;
-      --brown-light: #8A7A75;
-      --green: #6DB33A;
-      --green-dark: #4A8A1F;
-      --white: #FFFFFF;
-      --border: rgba(44,24,16,0.12);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Noto Sans KR', sans-serif;
-      background: var(--cream);
-      color: var(--brown);
-      overflow-x: hidden;
-      overflow-wrap: break-word;
-      word-wrap: break-word;
-    }
-
     /* ── NAV ── */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -65,33 +41,6 @@
       transition: color 0.2s;
     }
     .nav-links a:hover { color: var(--green); }
-    .nav-lang {
-      display: inline-flex; align-items: center;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
-      background: var(--brown);
-      border-radius: 4px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .nav-lang button {
-      font: inherit; background: none;
-      border: none; cursor: pointer;
-      padding: 0.42rem 0.8rem;
-      color: rgba(255,255,255,0.5);
-      transition: all 0.18s;
-      line-height: 1;
-    }
-    .nav-lang button + button {
-      border-left: 1px solid rgba(255,255,255,0.15);
-    }
-    .nav-lang button.active {
-      background: var(--green);
-      color: var(--white);
-    }
-    .nav-lang button:not(.active):hover {
-      color: var(--white);
-    }
     .nav-cta {
       font-family: 'Montserrat', sans-serif;
       font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
@@ -603,63 +552,6 @@
       display: grid; grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
     }
-    .insight-card {
-      background: var(--white);
-      padding: 2rem 1.8rem;
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
-      display: flex; flex-direction: column; gap: 1rem;
-      cursor: pointer;
-    }
-    .insight-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(44,24,16,0.08);
-      border-color: var(--green);
-    }
-    .insight-meta {
-      display: flex; align-items: center; gap: 0.8rem;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.64rem; font-weight: 700;
-      letter-spacing: 0.14em; text-transform: uppercase;
-    }
-    .insight-date { color: var(--brown-light); }
-    .insight-category {
-      color: var(--green);
-      padding: 0.2rem 0.5rem;
-      background: rgba(109,179,58,0.1);
-      border: 1px solid rgba(109,179,58,0.25);
-      border-radius: 2px;
-    }
-    .insight-title {
-      font-family: 'Pretendard', 'Montserrat', sans-serif;
-      font-size: 1.3rem; font-weight: 800;
-      color: var(--brown);
-      line-height: 1.4;
-      word-break: keep-all;
-    }
-    .insight-excerpt {
-      font-size: 0.84rem; line-height: 1.7;
-      color: var(--brown-mid);
-      word-break: keep-all;
-    }
-    /* No short summary in Notion: show the start of the full text */
-    .insight-excerpt.clamp {
-      display: -webkit-box; -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
-    }
-    .insight-readmore {
-      margin-top: auto; align-self: flex-start;
-      background: none; border: none; padding: 0; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--brown);
-      transition: color 0.2s, gap 0.2s;
-    }
-    .insight-readmore .icon { width: 14px; height: 14px; stroke-width: 2; }
-    .insight-card:hover .insight-readmore { color: var(--green); gap: 0.65rem; }
-
     /* ── CONTACT ── */
     #contact { background: var(--cream-dark); }
     .contact-inner {
@@ -1069,8 +961,6 @@
       .badge { font-size: 0.58rem; padding: 0.3rem 0.6rem; }
       .contact-item-value { font-size: 0.82rem; word-break: break-all; }
       .footer-tagline { font-size: 0.72rem; }
-      .insight-title { font-size: 1.12rem; }
-      .insight-excerpt { font-size: 0.78rem; }
       .service-card { padding: 1.8rem 1.4rem; }
       .service-desc { font-size: 0.8rem; }
       .ticker-label { font-size: 0.55rem; padding: 0 1rem 0 4vw; }
@@ -1091,72 +981,6 @@
       .cap-flow { flex-wrap: wrap; gap: 0.3rem; }
       .flow-step::after { display: none; }
       .footer-legal { flex-direction: column; gap: 0.4rem; }
-    }
-
-    /* ── MODAL ── */
-    .modal-overlay {
-      display: none; position: fixed; inset: 0; z-index: 999;
-      background: rgba(44,24,16,0.7);
-      backdrop-filter: blur(4px);
-      align-items: center; justify-content: center;
-      padding: 2rem;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal-box {
-      background: var(--white);
-      max-width: 720px; width: 100%;
-      max-height: 80vh;
-      border-radius: 4px;
-      overflow: hidden;
-      display: flex; flex-direction: column;
-    }
-    .modal-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.5rem 2rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .modal-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--brown);
-    }
-    .modal-close {
-      background: none; border: none; cursor: pointer;
-      color: var(--brown-light); font-size: 1.4rem; line-height: 1;
-      padding: 0.2rem 0.4rem;
-      transition: color 0.2s;
-    }
-    .modal-close:hover { color: var(--brown); }
-    .modal-body {
-      padding: 2rem; overflow-y: auto;
-      font-size: 0.88rem; line-height: 1.8; color: var(--brown-mid);
-    }
-    .modal-body h3 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em;
-      text-transform: uppercase; color: var(--brown);
-      margin: 1.6rem 0 0.6rem;
-    }
-    .modal-body h3:first-child { margin-top: 0; }
-    .modal-body p { margin-bottom: 0.8rem; }
-    .modal-body:focus { outline: none; }
-    .report-title {
-      font-family: 'Pretendard', 'Montserrat', sans-serif;
-      font-size: 1.35rem; font-weight: 800; line-height: 1.4;
-      color: var(--brown); word-break: keep-all;
-      margin: 0.8rem 0 1.2rem;
-    }
-    #reportBody { word-break: keep-all; overflow-wrap: anywhere; }
-    .modal-body .report-source {
-      margin: 1.4rem 0 0; padding-top: 0.9rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.78rem; color: var(--brown-light);
-    }
-    @media (max-width: 600px) {
-      .modal-overlay { padding: 1rem; }
-      .modal-header { padding: 1.1rem 1.3rem; }
-      .modal-body { padding: 1.4rem 1.3rem; }
-      .report-title { font-size: 1.15rem; }
     }
 
     /* ── FLOATING KAKAO BUTTON ── */
@@ -1670,8 +1494,8 @@
         파트너사에 실시간으로 배포됩니다.
       </p>
     </div>
-    <a href="#contact" class="insights-link reveal reveal-delay-2" data-kr="전체 리포트 구독 문의" data-en="Subscribe to Reports">
-      <span data-kr="전체 리포트 구독 문의" data-en="Subscribe to Reports">전체 리포트 구독 문의</span>
+    <a href="/reports" class="insights-link reveal reveal-delay-2">
+      <span data-kr="지난 리포트 보기" data-en="View past reports">지난 리포트 보기</span>
       <svg class="icon"><use href="#i-arrow-right"/></svg>
     </a>
   </div>
@@ -1905,23 +1729,6 @@
 </a>
 
 <!-- 개인정보처리방침 모달 -->
-<div class="modal-overlay" id="modal-insight" role="dialog" aria-modal="true" aria-labelledby="reportTitle" onclick="if(event.target===this)closeModal('insight')">
-  <div class="modal-box">
-    <div class="modal-header">
-      <span class="modal-title">Market Insights</span>
-      <button class="modal-close" aria-label="닫기 / Close" onclick="closeModal('insight')">×</button>
-    </div>
-    <div class="modal-body" tabindex="-1">
-      <div class="insight-meta">
-        <span class="insight-date" id="reportDate"></span>
-        <span class="insight-category" id="reportCategory"></span>
-      </div>
-      <h2 class="report-title" id="reportTitle"></h2>
-      <div id="reportBody"></div>
-    </div>
-  </div>
-</div>
-
 <div class="modal-overlay" id="modal-privacy" onclick="if(event.target===this)closeModal('privacy')">
   <div class="modal-box">
     <div class="modal-header">
@@ -1992,6 +1799,7 @@
   </div>
 </div>
 
+<script src="shared.js"></script>
 <script>
   // Scroll reveal
   const observer = new IntersectionObserver((entries) => {
@@ -2028,118 +1836,20 @@
     });
   }, { passive: true });
 
-  // KR/EN language toggle
-  function applyLang(lang) {
-    document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
-    // Text
-    document.querySelectorAll('[data-kr]').forEach(el => {
-      const v = el.dataset[lang];
-      if (v !== undefined && el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA') {
-        el.textContent = v;
-      }
-    });
-    // HTML (for nodes with <br>, <em>, <strong>)
-    document.querySelectorAll('[data-kr-html]').forEach(el => {
-      const v = el.dataset[lang + 'Html'];
-      if (v !== undefined) el.innerHTML = v;
-    });
-    // Option text
-    document.querySelectorAll('option[data-kr]').forEach(el => {
-      const v = el.dataset[lang];
-      if (v !== undefined) el.textContent = v;
-    });
-    // Placeholders
-    document.querySelectorAll('[data-kr-ph]').forEach(el => {
-      const v = el.dataset[lang + 'Ph'];
-      if (v !== undefined) el.placeholder = v;
-    });
-    // Toggle button state
-    document.querySelectorAll('.nav-lang button').forEach(b => {
-      b.classList.toggle('active', b.dataset.lang === lang);
-    });
-    try { localStorage.setItem('foodiverse_lang', lang); } catch (e) {}
-  }
-  document.querySelectorAll('.nav-lang button').forEach(btn => {
-    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
-  });
-  // Restore preferred language (URL ?lang=en takes priority over saved preference)
-  (() => {
-    const urlLang = new URLSearchParams(window.location.search).get('lang');
-    if (urlLang === 'en' || urlLang === 'kr') {
-      applyLang(urlLang);
-      return;
-    }
-    let saved = 'kr';
-    try { saved = localStorage.getItem('foodiverse_lang') || 'kr'; } catch (e) {}
-    if (saved === 'en') applyLang('en');
-  })();
-
-  // Market insights: cards show a short summary, the popup shows the full text
+  // Market insights: latest cards. Clicking one opens the popup (shared.js)
   const insightsGrid = document.querySelector('.insights-grid');
-  let reports = [];
-  let lastFocus = null;
-
-  // Splits a summary into headings ("[제목]" on its own line), paragraphs and the source line
-  function parseReport(text) {
-    const src = '(?:출처|Sources?)\\s*[:：]';
-    const m = text.match(new RegExp('\\s*\\((' + src + '[^]*)\\)\\s*$', 'i'))
-      || text.match(new RegExp('(?:^|\\n)\\s*(' + src + '[^]*)$', 'i'));
-    const body = m ? text.slice(0, m.index) : text;
-    const blocks = body.split('\n').map(s => s.trim()).filter(Boolean).map(line => {
-      const head = line.match(/^\[([^\[\]]+)\]$/);
-      return head ? { tag: 'h3', text: head[1] } : { tag: 'p', text: line };
-    });
-    if (m) blocks.push({ tag: 'p', text: m[1].trim(), className: 'report-source' });
-    return blocks;
-  }
-
-  function openReport(i, opener) {
-    const r = reports[i];
-    if (!r) return;
-    const en = document.documentElement.lang === 'en';
-    document.getElementById('reportDate').textContent = r.date;
-    document.getElementById('reportCategory').textContent = r.category;
-    document.getElementById('reportTitle').textContent = en ? r.titleEn : r.title;
-    document.getElementById('reportBody').replaceChildren(
-      ...parseReport(en ? r.excerptEn : r.excerpt).map(b => {
-        const el = document.createElement(b.tag);
-        el.textContent = b.text;
-        if (b.className) el.className = b.className;
-        return el;
-      })
-    );
-    lastFocus = opener;
-    openModal('insight');
-    const body = document.querySelector('#modal-insight .modal-body');
-    body.scrollTop = 0;
-    body.focus();
-  }
 
   function renderReports(list) {
-    reports = list;
-    const make = (tag, className, kr, en) => {
-      const el = document.createElement(tag);
-      el.className = className;
-      el.textContent = kr;
-      if (en !== undefined) { el.dataset.kr = kr; el.dataset.en = en; }
-      return el;
-    };
     insightsGrid.replaceChildren(...list.map((r, i) => {
       const card = make('article', 'insight-card reveal' + (i ? ' reveal-delay-' + i : ''), '');
-      const meta = make('div', 'insight-meta', '');
-      meta.append(make('span', 'insight-date', r.date), make('span', 'insight-category', r.category));
-      // Without a short summary, start from the first body paragraph
-      const lead = text => (parseReport(text).find(b => b.tag === 'p') || { text }).text;
-      const excerpt = make('p', 'insight-excerpt' + (r.brief ? '' : ' clamp'),
-        r.brief || lead(r.excerpt), r.brief ? (r.briefEn || r.brief) : lead(r.excerptEn));
       const more = make('button', 'insight-readmore', '자세히 보기 →', 'Read more →');
       more.type = 'button';
-      card.append(meta, make('h3', 'insight-title', r.title, r.titleEn), excerpt, more);
-      card.addEventListener('click', () => openReport(i, more));
+      card.append(reportMeta(r), make('h3', 'insight-title', r.title, r.titleEn), reportLead(r), more);
+      card.addEventListener('click', () => openReport(r, more));
       return card;
     }));
     insightsGrid.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    if (document.documentElement.lang === 'en') applyLang('en');
+    if (isEnglish()) applyLang('en');
   }
 
   (async function() {
@@ -2301,21 +2011,6 @@
     });
   });
 
-  // Modal
-  function openModal(id) {
-    document.getElementById('modal-' + id).classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeModal(id) {
-    document.getElementById('modal-' + id).classList.remove('open');
-    document.body.style.overflow = '';
-    if (id === 'insight' && lastFocus) { lastFocus.focus(); lastFocus = null; }
-  }
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      ['privacy','terms','insight'].forEach(closeModal);
-    }
-  });
 </script>
 </body>
 </html>
