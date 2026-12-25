@@ -971,7 +971,8 @@
     .hero-news .t { font-weight: 700; }
     .hero-news .n { font: 800 1.15rem/1.2 'Montserrat','Noto Sans KR',sans-serif; color: #A6DB7C; white-space: nowrap; }
     .hero-news .go { margin-left: auto; flex: none; font-size: 0.92rem; font-weight: 700; color: #A6DB7C; }
-    .insights-grid:not(.ready) { visibility: hidden; }
+    .insights-grid:not(.ready) { min-height: 30rem; }
+    .insights-error { grid-column: 1 / -1; padding: 2.6rem; background: #fff; border: 1px solid var(--border); border-radius: 2px; color: var(--brown-mid); }
     .insights-grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 1.5rem; align-items: stretch; }
     .lead-card { background: var(--brown); color: #fff; padding: 2.6rem; border-radius: 2px; cursor: pointer; display: flex; flex-direction: column; }
     .lead-card .insight-date { color: rgba(255,255,255,0.7); }
@@ -988,7 +989,9 @@
     .news-row.no-figure { grid-template-columns: minmax(0,1fr); }
     .news-row + .news-row { border-top: 1px solid var(--border); }
     .news-row:hover { background: #F6FAF2; }
-    .news-row .figure { font: 800 1.75rem/1.1 'Montserrat','Noto Sans KR',sans-serif; color: var(--green-text); white-space: nowrap; }
+    .news-row .figure { font: 800 1.75rem/1.1 'Montserrat','Noto Sans KR',sans-serif; color: var(--green-text); }
+    .news-row .figure.long { font-size: 1.15rem; }
+    .news-row .row-label { margin-top: 0.3rem; font-size: 0.88rem; line-height: 1.5; color: var(--brown-mid); word-break: keep-all; }
     .news-row h3 { font: 700 1.12rem/1.45 'Noto Sans KR',sans-serif; margin-top: 0.35rem; }
     .news-row h3, .lead-card h3 { text-wrap: balance; }
     .news-row h3 button { all: unset; cursor: pointer; }
@@ -1004,7 +1007,7 @@
       .lead-card { padding: 1.6rem 1.4rem; } .lead-card .figure { margin-top: 1.2rem; }
       .lead-card .figure-label { margin-bottom: 1.1rem; } .lead-card h3 { font-size: 1.3rem; } .lead-card p.insight-excerpt { font-size: 0.98rem; margin-bottom: 1.2rem; }
       .news-row { grid-template-columns: 5.4rem minmax(0,1fr); gap: 0.2rem 0.9rem; padding: 1rem 1.1rem; }
-      .news-row .figure { font-size: 1.25rem; } .news-row h3 { font-size: 1.02rem; }
+      .news-row .figure { font-size: 1.25rem; } .news-row .figure.long { font-size: 0.95rem; } .news-row h3 { font-size: 1.02rem; }
     }
   </style>
 </head>
@@ -1444,47 +1447,7 @@
       <svg class="icon"><use href="#i-arrow-right"/></svg>
     </a>
   </div>
-  <div class="insights-grid">
-    <article class="insight-card reveal">
-      <div class="insight-meta">
-        <span class="insight-date">2026.05.13</span>
-        <span class="insight-category" data-kr="Trend" data-en="Trend">Trend</span>
-      </div>
-      <h3 class="insight-title" data-kr="호주산 소고기 수출 사상 최대 전망 — 한국 시장 점유율 47% 돌파" data-en="Australian Beef Exports Hit Record High — Korea Market Share Surpasses 47%">
-        호주산 소고기 수출 사상 최대 전망 — 한국 시장 점유율 47% 돌파
-      </h3>
-      <p class="insight-excerpt" data-kr="MLA(호주축산공사)에 따르면 2025년 호주 소고기 수출량은 154만 톤으로 역대 최고치를 기록했으며, 2026년에도 추가 성장이 전망됩니다. 국내 수입육 시장 내 호주산 점유율은 47%로 확대됐으며, 미국 소고기 소매가도 전년 대비 13% 상승해 글로벌 공급 타이트 기조가 이어지고 있습니다." data-en="According to MLA, Australian beef exports reached a record 1.54 million tonnes in 2025, with further growth projected in 2026. Australia now holds a 47% share of Korea's imported beef market, while U.S. retail beef prices rose 13% YoY, signaling continued tightness in global supply.">
-        MLA(호주축산공사)에 따르면 2025년 호주 소고기 수출량은 154만 톤으로 역대 최고치를 기록했으며, 2026년에도 추가 성장이 전망됩니다.
-        국내 수입육 시장 내 호주산 점유율은 47%로 확대됐습니다.
-      </p>
-    </article>
-    <article class="insight-card reveal reveal-delay-1">
-      <div class="insight-meta">
-        <span class="insight-date">2026.05.13</span>
-        <span class="insight-category" data-kr="Alert" data-en="Alert">Alert</span>
-      </div>
-      <h3 class="insight-title" data-kr="캐나다 돈육 검역 강화 — 5월 수입 물량에 영향 예상" data-en="Canada Tightens Pork Import Certification — May Shipments at Risk of Delay">
-        캐나다 돈육 검역 강화 — 5월 수입 물량에 영향 예상
-      </h3>
-      <p class="insight-excerpt" data-kr="CFIA(캐나다 식품검사청)가 2026년 1월부터 돈육 포함 축산물 수입 인증서 요건을 강화했습니다. 일부 통관 및 서류 처리 지연 가능성이 있어 5~6월 선적분 일정 재확인을 권고합니다." data-en="The CFIA has strengthened import certificate requirements for pork and livestock products effective January 2026. Potential delays in customs clearance and documentation processing are anticipated — importers are advised to reconfirm May–June shipment schedules.">
-        CFIA(캐나다 식품검사청)가 2026년 1월부터 돈육 포함 축산물 수입 인증서 요건을 강화했습니다.
-        5~6월 선적분 일정 재확인을 권고합니다.
-      </p>
-    </article>
-    <article class="insight-card reveal reveal-delay-2">
-      <div class="insight-meta">
-        <span class="insight-date">2026.05.13</span>
-        <span class="insight-category" data-kr="Trend" data-en="Trend">Trend</span>
-      </div>
-      <h3 class="insight-title" data-kr="호주산 와규 수출 신기록 — 한국 시장 비중 확대" data-en="Australian Wagyu Exports to Korea Surge — Premium Beef Demand Drives Growth">
-        호주산 와규 수출 신기록 — 한국 시장 비중 확대
-      </h3>
-      <p class="insight-excerpt" data-kr="MLA 데이터 기준, 2026년 4월 한국향 호주산 소고기 수출량은 전년 대비 11% 증가한 22,365톤을 기록했으며, 1~4월 누적 기준으로는 16% 성장했습니다. 프리미엄 그레인피드·와규 제품 수요가 성장을 견인하고 있습니다." data-en="MLA data shows Australian beef exports to Korea reached 22,365 tonnes in April 2026, up 11% YoY, with cumulative Jan–Apr exports growing 16% vs. the same period in 2025. Demand for premium grain-fed and Wagyu products continues to drive growth.">
-        MLA 데이터 기준, 2026년 4월 한국향 호주산 소고기 수출량은 전년 대비 11% 증가한 22,365톤을 기록했습니다.
-        프리미엄 그레인피드·와규 제품 수요가 성장을 견인하고 있습니다.
-      </p>
-    </article>
-  </div>
+  <div class="insights-grid"></div>
 </section>
 
 <!-- CONTACT -->
@@ -1795,7 +1758,13 @@
       button.type = 'button';
       title.append(button);
       body.append(reportMeta(r), title);
-      if (r.figure) row.append(make('div', 'figure', r.figure));
+      if (r.figure) {
+        // "24% → 2.6%" may break only before the arrow. Other long figures get smaller type
+        const lines = r.figure.split(/\s*→\s*/);
+        const long = lines.some(part => part.length > 7);
+        row.append(make('div', 'figure' + (long ? ' long' : ''), lines.join(' →\u00a0')));
+        if (r.figureLabel) body.append(make('p', 'row-label', r.figureLabel, r.figureLabelEn));
+      }
       row.append(body);
       row.addEventListener('click', () => openReport(r, button, list));
       rows.append(row);
@@ -1819,24 +1788,21 @@
   }
 
   (async function() {
-    // The built-in cards stay as a fallback when the API is unavailable
-    const fallback = [...insightsGrid.querySelectorAll('.insight-card')].map(card => {
-      const title = card.querySelector('.insight-title').dataset;
-      const excerpt = card.querySelector('.insight-excerpt').dataset;
-      return {
-        date: card.querySelector('.insight-date').textContent,
-        category: card.querySelector('.insight-category').textContent,
-        title: title.kr, titleEn: title.en,
-        excerpt: excerpt.kr, excerptEn: excerpt.en,
-      };
-    });
     let list = [];
     try {
       const res = await fetch('/api/reports');
       if (res.ok) list = await res.json();
     } catch (e) {}
-    if (list.length) renderHeroNews(list);
-    renderReports(list.length ? list : fallback);
+    if (list.length) {
+      renderHeroNews(list);
+      renderReports(list);
+      return;
+    }
+    insightsGrid.replaceChildren(make('p', 'insights-error',
+      '지금은 뉴스를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.',
+      'The news could not be loaded. Please try again later.'));
+    insightsGrid.classList.add('ready');
+    if (isEnglish()) applyLang('en');
   })();
 
   // Sourcing map

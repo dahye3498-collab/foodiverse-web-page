@@ -113,12 +113,19 @@ function closeModal(id) {
     if (lastFocus) lastFocus.focus();
     lastFocus = null;
     document.dispatchEvent(new Event('reportclose'));
+    if (history.state?.popup) history.back();
   }
 }
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id.replace('modal-', '')));
   }
+});
+
+// The browser's Back button closes the report popup instead of leaving the page
+window.addEventListener('popstate', () => {
+  const open = document.getElementById('modal-insight').classList.contains('open');
+  if (open && !history.state?.popup) closeModal('insight');
 });
 
 // Report popup
@@ -191,6 +198,8 @@ function openReport(r, opener, list) {
     }
   };
 
+  // A report opened from its own address has no opener and needs no extra history entry
+  if (opener && !history.state?.popup) history.pushState({ popup: true }, '');
   lastFocus = opener;
   openModal('insight');
   content.scrollTop = 0;

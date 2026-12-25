@@ -110,6 +110,8 @@
     ...TOPICS.map(([kr, en, words]) => [kr, en, title => words.test(title) || /육류/.test(title)]),
     ['무역·관세', 'Trade', title => /관세|수입|수출|무역|TRQ|세이프가드|검역|FTA/.test(title)],
   ];
+  // 쇠고기 and 소고기 are the same word
+  const normalize = text => text.toLowerCase().replace(/쇠고기/g, '소고기');
   const PAGE = 20;
   const $ = id => document.getElementById(id);
   let all = [], topic = 0, shown = PAGE, state = 'loading';
@@ -120,11 +122,12 @@
     b.addEventListener('click', () => { topic = i; shown = PAGE; render(); });
     $('topics').append(b);
   });
+  if (isEnglish()) applyLang('en');
 
   function render() {
     const en = isEnglish();
     [...$('topics').children].forEach((b, i) => b.setAttribute('aria-pressed', i === topic));
-    const words = $('search').value.toLowerCase().split(/\s+/).filter(Boolean);
+    const words = normalize($('search').value).split(/\s+/).filter(Boolean);
     const found = all.filter(r => FILTERS[topic][2](r.title)
       && words.every(w => r.searchText.includes(w)));
 
@@ -162,14 +165,14 @@
 
   // Each report has its own address (/reports#<id>) so a single one can be sent
   document.addEventListener('reportopen', e => {
-    history.replaceState(null, '', '#' + e.detail.id);
+    history.replaceState(history.state, '', '#' + e.detail.id);
   });
   function openFromAddress() {
     const r = all.find(x => x.id === location.hash.slice(1));
     if (r) openReport(r, null, all);
   }
   document.addEventListener('reportclose', () => {
-    history.replaceState(null, '', location.pathname + location.search);
+    history.replaceState(history.state, '', location.pathname + location.search);
   });
   window.addEventListener('hashchange', openFromAddress);
 
@@ -184,7 +187,7 @@
       if (!res.ok) throw new Error(res.status);
       all = await res.json();
       all.forEach(r => {
-        r.searchText = [r.title, r.titleEn, r.brief, r.excerpt, r.excerptEn].join(' ').toLowerCase();
+        r.searchText = normalize([r.title, r.titleEn, r.brief, r.excerpt, r.excerptEn].join(' '));
       });
       state = 'ready';
     } catch (e) {
